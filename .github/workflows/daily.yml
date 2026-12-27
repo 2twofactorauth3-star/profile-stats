@@ -1,0 +1,66 @@
+name: Daily profile statistics
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == '2twofactorauth3-star/profile-stats' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TZ: Europe/Moscow
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out statistics
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Prepare renderer and read the public profile
+        run: |
+          /usr/bin/python3 -m venv .venv
+          .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
+          git clone --depth=1 --branch=main https://github.com/2twofactorauth3-star/2twofactorauth3-star.git profile
+          .venv/bin/python -m unittest -v
+      - name: Read sources and draw charts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .venv/bin/python update.py prepare
+      - name: Publish measured data only
+        run: |
+          git add -- data/*.json data/downloads.csv data/downloads.png data/downloads-ru.png
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update public statistics and charts"
+            git push origin HEAD:main
+          fi
+      - name: Verify the charts and prepare the two READMEs
+        run: |
+          .venv/bin/python update.py publish "$(git rev-parse HEAD)"
+          git -C profile diff --check
+      - name: Update the profile
+        working-directory: profile
+        env:
+          PROFILE_KEY: ${{ secrets.PROFILE_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          git add -- README.md README_RU.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh downloads, ratings and recent releases" -- README.md README_RU.md
+          eval "$(ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null' EXIT
+          ssh-add - <<< "$PROFILE_KEY"
+          unset PROFILE_KEY
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/github_hosts"
+          export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/github_hosts"
+          git push git@github.com:2twofactorauth3-star/2twofactorauth3-star.git HEAD:main

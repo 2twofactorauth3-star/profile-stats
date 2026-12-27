@@ -1,0 +1,381 @@
+{
+  "downloads": 6455,
+  "projects": [
+    "hAirdrops",
+    "WorldGuardFork",
+    "hNear",
+    "hTops",
+    "hClansPvPAddon",
+    "hTitles",
+    "hItemClear",
+    "hClans",
+    "hAntiLagMachines",
+    "EcoLobbyFolia",
+    "hClansStorageAddon",
+    "hCaptureEvent",
+    "hChatGame",
+    "hZevsEvent",
+    "hHideStream",
+    "hLuckyBlock",
+    "hEnderChest",
+    "voicechat-addon",
+    "hClansMenuAddon",
+    "hRune",
+    "hEventsDelay",
+    "hCustomEnchantments",
+    "hChatFilter",
+    "hGrant",
+    "hPotionStack",
+    "hStanZoneItem",
+    "hEndermanFix",
+    "hArenas",
+    "hCustomKnockback",
+    "hViaHeightLimiter",
+    "hBottleExperience",
+    "hHubCommand",
+    "hPayDay",
+    "hAutoMessages"
+  ],
+  "releases": [
+    {
+      "name": "hAirdrops",
+      "version": "v4.1.1",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hairdrops-%E2%AD%90-1-21-folia-papi-nexo-oraxen-itemsadder-mythicmobs-and-more-support.134118/",
+      "stamp": 1797762780,
+      "source": "SpigotMC.org",
+      "ratings": 17,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "WorldGuardFork",
+      "version": "7.0.17-v2.2",
+      "url": "https://www.spigotmc.org/resources/worldguardfork-paper-folia-recommended-for-every-modern-server.139462/",
+      "stamp": 1797718080,
+      "source": "SpigotMC.org",
+      "ratings": 1,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "hNear",
+      "version": "v3.3",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hnear-%E2%AD%90-1-21-searching-for-nearby-players.141559/",
+      "stamp": 1797602940,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hTops",
+      "version": "v1.8",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-htops-%E2%AD%90-1-21-the-best-plugin-for-the-charts.133095/",
+      "stamp": 1796841900,
+      "source": "SpigotMC.org",
+      "ratings": 2,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "hClansPvPAddon",
+      "version": "v1.8",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hclanspvpaddon-1-21-%E2%AD%90-addon-for-plugin-hclans.135784/",
+      "stamp": 1796814480,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hTitles",
+      "version": "v2.0",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-htitles-1-21-%E2%AD%90-papi-vault-luckperms-and-more-support.125080/",
+      "stamp": 1796574600,
+      "source": "SpigotMC.org",
+      "ratings": 2,
+      "score": 3.0,
+      "plugin": true
+    },
+    {
+      "name": "hItemClear",
+      "version": "v1.8",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hitemclear-1-21-%E2%AD%90-automatic-removal-of-objects-with-a-hologram.125843/",
+      "stamp": 1796000460,
+      "source": "SpigotMC.org",
+      "ratings": 3,
+      "score": 3.7,
+      "plugin": true
+    },
+    {
+      "name": "hClans",
+      "version": "v2.0",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hclans-1-21-%E2%AD%90-xskull-papi-vault-and-more-support.134380/",
+      "stamp": 1795696260,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hAntiLagMachines",
+      "version": "v2.2",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hantilagmachines-%E2%AD%90-1-21-wg-we-and-more-support.135069/",
+      "stamp": 1794929220,
+      "source": "SpigotMC.org",
+      "ratings": 1,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "EcoLobbyFolia",
+      "version": "1.5.0.5-v1.3",
+      "url": "https://www.spigotmc.org/resources/ecolobbyfolia-1-21-11-multifunctional-lobby-manager.140158/",
+      "stamp": 1794340860,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hClansStorageAddon",
+      "version": "v1.0",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hclansstorageaddon-1-21-x-26-x-%E2%AD%90-addon-for-plugin-hclans.135335/",
+      "stamp": 1793431920,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hCaptureEvent",
+      "version": "v2.8.0",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hcaptureevent-%E2%AD%90-1-21-x-26-x-papi-vault-hclans-towny-and-more-support.123590/",
+      "stamp": 1793383980,
+      "source": "SpigotMC.org",
+      "ratings": 7,
+      "score": 4.1,
+      "plugin": true
+    },
+    {
+      "name": "hChatGame",
+      "version": "v2.2",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hchatgame-%E2%AD%90-1-21-x-26-x-papi-and-more-support.123667/",
+      "stamp": 1792692600,
+      "source": "SpigotMC.org",
+      "ratings": 3,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "hZevsEvent",
+      "version": "v2.5",
+      "url": "https://www.spigotmc.org/resources/hzevsevent-unique-event-with-iii-stages.128211/",
+      "stamp": 1792075440,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hHideStream",
+      "version": "v1.0",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hhidestream-%E2%AD%90-1-21-x-26-x-an-analogue-of-the-already-well%E2%80%91known-hidestream.139676/",
+      "stamp": 1792072980,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hLuckyBlock",
+      "version": "v1.7",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hluckyblock-%E2%AD%90-1-21-x-26-x-wg-we-papi-vault-xskull-and-more-support.126184/",
+      "stamp": 1790528100,
+      "source": "SpigotMC.org",
+      "ratings": 3,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "hEnderChest",
+      "version": "v2.5",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-henderchest-%E2%AD%90-1-21-x-26-x-papi-vault-and-more-support.134117/",
+      "stamp": 1787931900,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "voicechat-addon",
+      "version": "v1.5",
+      "url": "https://www.spigotmc.org/resources/voicechat-addon-the-best-addon-for-simple-and-plasmo-voice-chats.127530/",
+      "stamp": 1787764080,
+      "source": "SpigotMC.org",
+      "ratings": 1,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "hClansMenuAddon",
+      "version": "v1.2",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hclansmenuaddon-1-21-x-26-x-%E2%AD%90-addon-for-plugin-hclans.135711/",
+      "stamp": 1786017060,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hRune",
+      "version": "v1.7",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hrune-%E2%AD%90-1-21-11-26-x-papi-vault-and-more-support.132956/",
+      "stamp": 1785679920,
+      "source": "SpigotMC.org",
+      "ratings": 1,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "hEventsDelay",
+      "version": "v1.7",
+      "url": "https://www.spigotmc.org/resources/heventsdelay-automated-event-scheduler.128061/",
+      "stamp": 1784666880,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hCustomEnchantments",
+      "version": "v1.4",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hcustomenchantments-24-pieces-%E2%AD%90-1-21-11-26-x-papi-vault-and-more-support.135188/",
+      "stamp": 1784128560,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hChatFilter",
+      "version": "v2.2",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hchatfilter-ai-7-providers-1-21-4-26-x-%E2%AD%90-folia-papi-vault-discordsrv-and-etc.135291/",
+      "stamp": 1783917780,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hGrant",
+      "version": "v1.4",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hgrant-%E2%AD%90-1-16-x-26-x-luckperms-vault-placeholderapi-and-more-support.135710/",
+      "stamp": 1780713600,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hPotionStack",
+      "version": "v1.2",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hpotionstack-%E2%AD%90-1-16-x-26-x-papi-vault-and-more-support.135423/",
+      "stamp": 1779289800,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hStanZoneItem",
+      "version": "v1.0",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hstanzoneitem-%E2%AD%90-1-16-x-26-x-papi-vault-wg-we-and-more-support.135047/",
+      "stamp": 1778906220,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hEndermanFix",
+      "version": "v1.0",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hendermanfix-%E2%AD%90-1-16-x-26-x-add-intelligence-to-your-vegetable-endermen.135190/",
+      "stamp": 1778691300,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hArenas",
+      "version": "v1.3",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-harenas-%E2%AD%90-1-16-x-26-x-papi-vault-discord-webhook-and-more-support.134762/",
+      "stamp": 1778388720,
+      "source": "SpigotMC.org",
+      "ratings": 2,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
+      "name": "hCustomKnockback",
+      "version": "v1.1",
+      "url": "https://www.spigotmc.org/resources/hcustomknockback.132716/",
+      "stamp": 1771434000,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hViaHeightLimiter",
+      "version": "v1.2",
+      "url": "https://www.spigotmc.org/resources/hviaheightlimiter-compatibility-with-absolute-height-on-1-17.128828/",
+      "stamp": 1768130580,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hBottleExperience",
+      "version": "v1.5",
+      "url": "https://www.spigotmc.org/resources/hbottleexperience-custom-experience-bottles.128046/",
+      "stamp": 1762638000,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hHubCommand",
+      "version": "v1.0-FINAL",
+      "url": "https://www.spigotmc.org/resources/hhubcommand-easy-plugin-for-hub-command.129290/",
+      "stamp": 1759674300,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hPayDay",
+      "version": "v1.2.1-FINAL",
+      "url": "https://www.spigotmc.org/resources/hpayday-something-new-in-the-salary-world.127203/",
+      "stamp": 1754572560,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hAutoMessages",
+      "version": "v2.1.1",
+      "url": "https://www.spigotmc.org/resources/hautomessages-cool-automessage-plugin.124420/",
+      "stamp": 1746455100,
+      "source": "SpigotMC.org",
+      "ratings": 2,
+      "score": 5.0,
+      "plugin": true
+    }
+  ]
+}

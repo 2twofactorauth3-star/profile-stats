@@ -1,0 +1,79 @@
+from pathlib import Path
+from urllib.request import Request, urlopen
+import json
+import sys
+import time
+
+from growth import build
+from sections import RAW, refresh
+from stats import collect
+
+
+AGENT = "He3HaukaX-Profile/1.0 (https://github.com/2twofactorauth3-star/profile-stats)"
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+PROFILE = ROOT / "profile"
+RESULT = ROOT / "snapshot.json"
+FILES = ["README.md", "README_RU.md"]
+
+
+def update_text(data, revision, write=False):
+    updates = {}
+    for filename in FILES:
+        path = PROFILE / filename
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Expected a regular {filename}")
+        old = path.read_text(encoding="utf-8")
+        new = refresh(old, data, revision, filename == "README_RU.md")
+        if old != new:
+            updates[path] = new
+    if write:
+        for path, body in updates.items():
+            path.write_text(body, encoding="utf-8")
+    print("README changes", len(updates))
+
+
+def prepare():
+    data = collect(AGENT, force=True)
+    print("Download counts", data["downloads"])
+    print("Reviews", data["reviews"], "ratings", data["ratings"], "resources", data["resources"])
+    if data["stale"]:
+        print("::warning::Using fallback values for " + ", ".join(data["stale"]))
+    if not data["reviews_complete"]:
+        print("::warning::Review count is incomplete")
+    if len(data["stale"]) == 4:
+        raise RuntimeError("All four sources are unavailable")
+    update_text(data, "0" * 40)
+    build(DATA, data)
+    RESULT.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def verify_chart(revision, name):
+    url = f"{RAW}/{revision}/data/{name}"
+    expected = (DATA / name).read_bytes()
+    for attempt in range(5):
+        try:
+            request = Request(url, headers={"User-Agent": AGENT})
+            with urlopen(request, timeout=20) as response:
+                if response.read() == expected:
+                    return
+        except OSError as error:
+            print("Waiting for chart", name, type(error).__name__)
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f"Could not verify {name} on GitHub")
+
+
+def publish(revision):
+    data = json.loads(RESULT.read_bytes())
+    for name in ("downloads.png", "downloads-ru.png"):
+        verify_chart(revision, name)
+    update_text(data, revision, write=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["prepare"]:
+        prepare()
+    elif len(sys.argv) == 3 and sys.argv[1] == "publish":
+        publish(sys.argv[2])
+    else:
+        raise SystemExit("Use prepare or publish <revision>")
