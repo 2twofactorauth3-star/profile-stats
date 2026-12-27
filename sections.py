@@ -1,7 +1,8 @@
-from datetime import date
+from datetime import date, datetime, timezone
+from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 import re
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, quote_plus, urlsplit
 
 RAW = "https://raw.githubusercontent.com/2twofactorauth3-star/profile-stats"
 
@@ -18,7 +19,8 @@ HOSTS = {urlsplit(link).hostname for link in SOURCES.values()}
 def metric_block(data, ru):
     total = sum(data['downloads'].values())
     formatted = f"{total:,}".replace(",", "\u202f" if ru else ",")
-    stars = f"{data['stars']:.2f}".replace(".", "," if ru else ".")
+    rounded = Decimal(str(data["stars"])).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    stars = str(rounded).replace(".", "," if ru else ".")
     reviews = str(data["reviews"]) + ("" if data["reviews_complete"] else "+")
     if ru:
         title = f"{formatted}+ скачиваний"
@@ -37,11 +39,44 @@ def metric_block(data, ru):
 </p>'''
 
 
+def rating_cards(items, ru):
+    if len(items) != 4 or len({row["url"] for row in items}) != 4:
+        raise ValueError("Expected four distinct ratings")
+    title = "Последние оценки" if ru else "Latest ratings"
+    banner = ("https://readme-typing-svg.demolab.com?font=Unbounded&amp;weight=700&amp;size=14"
+              "&amp;duration=1&amp;pause=1000&amp;color=FDBE00&amp;background=202731"
+              "&amp;center=true&amp;vCenter=true&amp;repeat=false&amp;width=260&amp;height=32"
+              "&amp;lines=" + quote_plus(title))
+    lines = ['<table align="center">', f'  <tr><th colspan="2"><img src="{banner}" alt="{title}" /></th></tr>']
+    for i, item in enumerate(items):
+        source = item["source"]
+        link = item["url"]
+        if source not in ("SpigotMC.ru", "SpigotMC.org") or not link.startswith(SOURCES[source].split("authors/")[0]):
+            raise ValueError("Unexpected rating source")
+        score = item["stars"]
+        if score not in range(1, 6):
+            raise ValueError("Invalid rating")
+        day = datetime.fromtimestamp(item["stamp"], timezone.utc).strftime("%d.%m.%Y" if ru else "%d %b %Y")
+        name, author = escape(item["name"]), escape(" ".join(item["author"].split()))
+        url = escape(quote(link, safe=":/?=%-._~&+!#"))
+        if i % 2 == 0:
+            lines.append("  <tr>")
+        lines.extend([
+            '    <td width="50%" align="center">',
+            f'      <strong><a href="{url}">{name}</a></strong> · ⭐ <strong>{score}/5</strong><br />',
+            f'      <sub>{author} · {source} · {day}</sub>',
+            '    </td>',
+        ])
+        if i % 2:
+            lines.append("  </tr>")
+    return "\n".join([*lines, "</table>"])
+
+
 def release_table(data, ru):
     headers = ("Дата", "Проект", "Версия", "Площадка") if ru else ("Date", "Project", "Version", "Platform")
     rows = ["<table>", "  <tr>" + "".join(f'<th width="{size}%">{word}</th>' for size, word in
             zip([20, 35, 25, 20], headers)) + "</tr>"]
-    releases = data["all_releases"]
+    releases = data["releases"]
     if len(releases) != 5:
         raise ValueError("Incomplete release list")
     for item in releases:
@@ -76,7 +111,7 @@ def blocks(data, revision, ru):
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("Expected a complete media revision")
     return {
-        "metrics": metric_block(data, ru),
+        "metrics": metric_block(data, ru) + "\n\n" + rating_cards(data["recent"], ru),
         "releases": release_table(data, ru),
         "graph": graph(data, revision, ru),
     }

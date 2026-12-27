@@ -97,7 +97,7 @@ def chart(path, history, ru):
         x = 28 + i * 216
         pen.ellipse((2*x, 422, 2*x+14, 436), fill=color)
         text(x + 13, 215, label, 11, SOFT)
-        text(x + 190, 215, fmt(value) + ("+" if i == 1 else ""), 13, WHITE, "rm", "Bold")
+        text(x + 190, 215, fmt(value), 13, WHITE, "rm", "Bold")
     image.save(path, optimize=True)
 
 
