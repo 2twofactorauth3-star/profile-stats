@@ -178,13 +178,13 @@
     }
   ],
   "projects": [
-    "hEndermanFix",
     "hEnderChest",
-    "hPotionStack",
-    "voicechat-addon",
+    "hEndermanFix",
+    "hLuckyBlock",
     "hAntiLagMachines",
-    "hClans",
+    "hPotionStack",
     "hCaptureEvent",
-    "hLuckyBlock"
+    "hClans",
+    "voicechat-addon"
   ]
 }
