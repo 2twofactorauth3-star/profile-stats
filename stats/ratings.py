@@ -1,11 +1,52 @@
 from datetime import datetime, timezone
 from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
 
 
 LATEST = Path(__file__).resolve().parents[1] / "data" / "latest.json"
+
+
+class ReviewText(HTMLParser):
+    def __init__(self, russian):
+        super().__init__()
+        self.tag = "div" if russian else "blockquote"
+        self.marker = "message-body" if russian else "ugc"
+        self.depth = 0
+        self.done = False
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.done:
+            return
+        fields = dict(attrs)
+        if tag == self.tag and (self.depth or self.marker in fields.get("class", "").split()):
+            self.depth += 1
+        if self.depth and tag in ("p", "br", "li"):
+            self.parts.append("\n")
+        if self.depth and tag == "img" and "smilie" in fields.get("class", ""):
+            self.parts.append(fields.get("alt", ""))
+
+    def handle_endtag(self, tag):
+        if self.depth and tag == self.tag:
+            self.depth -= 1
+            self.done = self.depth == 0
+
+    def handle_data(self, data):
+        if self.depth:
+            self.parts.append(data)
+
+
+def review_body(row, russian):
+    parser = ReviewText(russian)
+    parser.feed(row.split('class="message-responses', 1)[0].split('class="messageResponse', 1)[0])
+    parser.close()
+    if not parser.done:
+        return ""
+    lines = (" ".join(line.split()) for line in "".join(parser.parts).splitlines())
+    return "\n".join(line for line in lines if line)
 
 
 def required(pattern, text):
@@ -44,7 +85,7 @@ def parse_ratings(html, plugin):
             score = required(r'class="ratings" title="([1-5])(?:\.0+)?"', row)
             stamp = org_date(row)
             fragment = "review-" + anchor
-        items.append(dict(name=plugin["name"], url=plugin["url"] + "#" + fragment,
+        items.append(dict(name=plugin["name"], url=plugin["url"] + "#" + fragment, text=review_body(row, russian),
                           author=author, stars=int(score), stamp=stamp, source=plugin["source"]))
     return items
 

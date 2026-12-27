@@ -68,7 +68,8 @@ def summarize(data, agent, stale):
     if not ratings:
         raise ValueError("Missing plugin ratings")
     points = sum(row["ratings"] * Decimal(str(row["score"])) for row in plugins)
-    reviews, covered, recent = update_cache(plugins, agent)
+    pages = [r for r in records if r.get("plugin") or r["source"] == "SpigotMC.ru"]
+    reviews, covered, recent, views = update_cache(pages, agent)
     downloads = {key: item["downloads"] for key, item in data.items()}
     if "modrinth" in stale:
         downloads["modrinth"] = 4500
@@ -76,7 +77,8 @@ def summarize(data, agent, stale):
                 listings=len(projects), ratings=ratings, stars=float(points / ratings),
                 reviews=reviews, reviews_complete=covered == len(plugins),
                 releases=latest(records), recent=recent,
-                downloads=downloads, stale=stale)
+                downloads=downloads, stale=stale, view_count=sum(views.values()), viewed=len(views),
+                stars_github=data["github"].get("stars", 0), follows=data["modrinth"].get("follows", 0))
 
 
 def collect(agent, force=False):

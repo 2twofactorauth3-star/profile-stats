@@ -200,6 +200,13 @@
     },
     {
       "name": "WinRustPlus",
+      "version": "v0.9.2",
+      "url": "https://github.com/2twofactorauth3-star/WinRustPlus/releases/tag/v0.9.2",
+      "stamp": 1798407279,
+      "source": "GitHub"
+    },
+    {
+      "name": "WinRustPlus",
       "version": "v0.9.1",
       "url": "https://github.com/2twofactorauth3-star/WinRustPlus/releases/tag/v0.9.1",
       "stamp": 1798405370,
@@ -254,5 +261,6 @@
       "stamp": 1790928385,
       "source": "GitHub"
     }
-  ]
+  ],
+  "stars": 13
 }

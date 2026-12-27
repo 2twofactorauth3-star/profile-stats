@@ -8,18 +8,42 @@ from growth import record
 from sections import metric_block, refresh
 from spigot import ORG, parse_page
 from stats import ROOT, SOURCES, latest, summarize
-from stats.ratings import newest, parse_ratings
+from stats.ratings import newest, parse_ratings, review_body
+from stats.telegram import number, posts
+from stats.activity import versions
+from languages import LANGS
 import json
 
 
 def snapshot():
     data = {key: json.loads((ROOT / f"{key}.json").read_bytes()) for key in SOURCES}
     ratings = json.loads((ROOT / "latest.json").read_bytes())
-    with patch("stats.update_cache", return_value=(12, 0, ratings)):
-        return summarize(data, "test", [])
+    with patch("stats.update_cache", return_value=(12, 0, ratings, {})):
+        result = summarize(data, "test", [])
+    result["activity"] = dict(days=[0] * 30, projects=0, partial=False)
+    result["telegram"] = json.loads((ROOT / "telegram.json").read_bytes())
+    return result
 
 
 class ProfileTests(TestCase):
+    def test_public_views(self):
+        self.assertEqual(number("3.86K"), 3860)
+        text = ('<div data-post="hplugin/3"><span class="tgme_widget_message_views">1.2K</span>'
+                '<time datetime="2026-03-20T05:30:00+00:00"></time></div>'
+                '<div data-post="hplugin/2">service</div>')
+        self.assertEqual(dict(posts(text)), {3: (1200, "2026-03-20")})
+
+    def test_review_contents(self):
+        english = ('<blockquote class="ugc baseHtml">Good &amp; useful<br/>Thanks</blockquote>'
+                   '<ol class="messageResponse"><blockquote>Response</blockquote></ol>')
+        self.assertEqual(review_body(english, False), "Good & useful\nThanks")
+        russian = '<div class="message-body">Отзыв</div><div class="comment-body">Ответ</div>'
+        self.assertEqual(review_body(russian, True), "Отзыв")
+
+    def test_release_history(self):
+        row = '<tr class="dataList-row"><td class="dataList-cell">v5.0</td><time data-time="125"></time></tr>'
+        self.assertEqual(list(versions(row, True)), [("v5.0", 125)])
+
     def test_incomplete_page(self):
         with self.assertRaises(ValueError):
             parse_page(ORG, "<html>unavailable</html>", 1)
@@ -36,8 +60,8 @@ class ProfileTests(TestCase):
     def test_rounding(self):
         for value, expected in [(4.88, "4.9"), (4.849, "4.8"), (4.85, "4.9"), (5, "5.0")]:
             data = dict(snapshot(), stars=value)
-            self.assertIn(expected + "/5", metric_block(data, False))
-            self.assertIn(expected.replace(".", ",") + "/5", metric_block(data, True))
+            self.assertIn(expected + "/5", metric_block(data, "en"))
+            self.assertIn(expected.replace(".", ",") + "/5", metric_block(data, "ru"))
 
     def test_recent_ratings(self):
         data = snapshot()["recent"]
@@ -57,16 +81,18 @@ class ProfileTests(TestCase):
         data = snapshot()
         self.assertGreaterEqual(data["resources"], 1)
         self.assertEqual(len({entry["name"] for entry in data["releases"]}), 5)
-        for ru in (True, False):
+        for lang in LANGS:
             source = "intro\n<!-- metrics --><!-- /metrics -->\n<!-- releases --><!-- /releases -->"
             source += "\n<!-- graph --><!-- /graph -->\nend"
-            updated = refresh(source, data, "1" * 40, ru)
+            updated = refresh(source, data, "1" * 40, lang)
             self.assertEqual(updated.count("⭐"), 4)
+            self.assertIn("releases.png", updated)
+            self.assertIn("https://t.me/hplugin", updated)
             self.assertTrue(updated.startswith("intro\n"))
             self.assertTrue(updated.endswith("\nend"))
-            self.assertEqual(updated, refresh(updated, data, "1" * 40, ru))
+            self.assertEqual(updated, refresh(updated, data, "1" * 40, lang))
             with self.assertRaises(ValueError):
-                refresh("missing sections", data, "1" * 40, ru)
+                refresh("missing sections", data, "1" * 40, lang)
 
     def test_daily_history(self):
         data = snapshot()

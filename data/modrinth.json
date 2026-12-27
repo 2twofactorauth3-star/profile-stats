@@ -2,6 +2,13 @@
   "downloads": 4694,
   "releases": [
     {
+      "name": "hCaptureEvent",
+      "version": "v2.3",
+      "url": "https://modrinth.com/plugin/oO7jVWwf/version/68JG4Vvy",
+      "stamp": 1778340526,
+      "source": "Modrinth"
+    },
+    {
       "name": "hEnderChest",
       "version": "v2.0",
       "url": "https://modrinth.com/plugin/2hJ12Oau/version/W8tPYLwI",
@@ -9,10 +16,31 @@
       "source": "Modrinth"
     },
     {
+      "name": "hAntiLagMachines",
+      "version": "v1.0",
+      "url": "https://modrinth.com/plugin/ZR54Sa5t/version/RN4R21aB",
+      "stamp": 1778428375,
+      "source": "Modrinth"
+    },
+    {
       "name": "hEndermanFix",
       "version": "v1.0",
       "url": "https://modrinth.com/plugin/jDLCBG6d/version/Vlr1iwn6",
       "stamp": 1778685848,
+      "source": "Modrinth"
+    },
+    {
+      "name": "hAntiLagMachines",
+      "version": "v1.1",
+      "url": "https://modrinth.com/plugin/ZR54Sa5t/version/fxHoWhO3",
+      "stamp": 1778793919,
+      "source": "Modrinth"
+    },
+    {
+      "name": "hAntiLagMachines",
+      "version": "v1.2",
+      "url": "https://modrinth.com/plugin/ZR54Sa5t/version/55DV4jCT",
+      "stamp": 1778870132,
       "source": "Modrinth"
     },
     {
@@ -27,6 +55,34 @@
       "version": "v2.4",
       "url": "https://modrinth.com/plugin/oO7jVWwf/version/VNsrpe3u",
       "stamp": 1779288700,
+      "source": "Modrinth"
+    },
+    {
+      "name": "hAntiLagMachines",
+      "version": "v1.3",
+      "url": "https://modrinth.com/plugin/ZR54Sa5t/version/wDZHeXmD",
+      "stamp": 1779902005,
+      "source": "Modrinth"
+    },
+    {
+      "name": "hClans",
+      "version": "v1.4",
+      "url": "https://modrinth.com/plugin/6vtTkhKe/version/bpubniIu",
+      "stamp": 1780224793,
+      "source": "Modrinth"
+    },
+    {
+      "name": "hAntiLagMachines",
+      "version": "v1.4",
+      "url": "https://modrinth.com/plugin/ZR54Sa5t/version/e2DLSySe",
+      "stamp": 1780227080,
+      "source": "Modrinth"
+    },
+    {
+      "name": "hAntiLagMachines",
+      "version": "v1.5",
+      "url": "https://modrinth.com/plugin/ZR54Sa5t/version/LQRP66hG",
+      "stamp": 1781110897,
       "source": "Modrinth"
     },
     {
@@ -51,10 +107,24 @@
       "source": "Modrinth"
     },
     {
+      "name": "hAntiLagMachines",
+      "version": "v1.6",
+      "url": "https://modrinth.com/plugin/ZR54Sa5t/version/JOF7y38l",
+      "stamp": 1782589936,
+      "source": "Modrinth"
+    },
+    {
       "name": "hEnderChest",
       "version": "v2.3",
       "url": "https://modrinth.com/plugin/2hJ12Oau/version/5nch8iCb",
       "stamp": 1783171137,
+      "source": "Modrinth"
+    },
+    {
+      "name": "hAntiLagMachines",
+      "version": "v1.7",
+      "url": "https://modrinth.com/plugin/ZR54Sa5t/version/tNR85VFl",
+      "stamp": 1783171678,
       "source": "Modrinth"
     },
     {
@@ -178,13 +248,14 @@
     }
   ],
   "projects": [
+    "hEndermanFix",
     "hCaptureEvent",
-    "hClans",
+    "voicechat-addon",
+    "hLuckyBlock",
     "hEnderChest",
     "hAntiLagMachines",
-    "hPotionStack",
-    "hEndermanFix",
-    "hLuckyBlock",
-    "voicechat-addon"
-  ]
+    "hClans",
+    "hPotionStack"
+  ],
+  "follows": 7
 }

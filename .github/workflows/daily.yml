@@ -35,14 +35,14 @@ jobs:
         run: .venv/bin/python update.py prepare
       - name: Publish measured data only
         run: |
-          git add -- data/*.json data/downloads.csv data/downloads.png data/downloads-ru.png
+          git add -- data/*.json data/downloads.csv data/*.png
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Update public statistics and charts"
             git push origin HEAD:main
           fi
-      - name: Verify the charts and prepare the two READMEs
+      - name: Verify charts and prepare six profile languages
         run: |
           .venv/bin/python update.py publish "$(git rev-parse HEAD)"
           git -C profile diff --check
@@ -52,11 +52,12 @@ jobs:
           PROFILE_KEY: ${{ secrets.PROFILE_DEPLOY_KEY }}
         run: |
           set -euo pipefail
-          git add -- README.md README_RU.md
+          files=(README.md README_RU.md README_AR.md README_ES.md README_ZH.md README_FR.md)
+          git add -- "${files[@]}"
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh downloads, ratings and recent releases" -- README.md README_RU.md
+          git commit -m "Refresh multilingual profile statistics and reviews" -- "${files[@]}"
           eval "$(ssh-agent -s)"
           trap 'ssh-agent -k >/dev/null' EXIT
           ssh-add - <<< "$PROFILE_KEY"

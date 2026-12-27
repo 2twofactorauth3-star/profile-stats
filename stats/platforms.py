@@ -40,7 +40,7 @@ def modrinth(agent):
             raise ValueError("Invalid Modrinth project")
         names[project["id"]] = DISPLAY.get(project["title"], project["title"])
         total += count
-        versions.extend(project["versions"][-5:])
+        versions.extend(project["versions"])
     releases = []
     for offset in range(0, len(versions), 50):
         query = urlencode({"ids": json.dumps(versions[offset:offset + 50])})
@@ -53,12 +53,15 @@ def modrinth(agent):
                                  stamp=timestamp(item["date_published"]), source="Modrinth"))
     if not releases:
         raise ValueError("Missing Modrinth versions")
-    return dict(downloads=total, releases=releases, projects=list(names.values()))
+    return dict(downloads=total, releases=releases, projects=list(names.values()),
+                follows=sum(p["followers"] for p in projects))
 
 
 def github(agent):
+    stars = 0
     projects, releases, counts = set(), [], {}
     for repo in pages(f"users/{OWNER}/repos", agent):
+        stars += repo["stargazers_count"]
         name = repo["name"]
         if repo["private"] is not False or not re.fullmatch(r"[a-zA-Z0-9._-]+", name):
             raise ValueError("Unexpected repository")
@@ -83,4 +86,4 @@ def github(agent):
                                  stamp=timestamp(release["published_at"]), source="GitHub"))
     if not counts:
         raise ValueError("No public release assets")
-    return dict(downloads=sum(counts.values()), projects=sorted(projects), releases=releases)
+    return dict(downloads=sum(counts.values()), projects=sorted(projects), releases=releases, stars=stars)

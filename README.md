@@ -2,7 +2,7 @@
 
 [Profile](https://github.com/2twofactorauth3-star) · [Daily workflow](https://github.com/2twofactorauth3-star/profile-stats/actions/workflows/daily.yml) · [Download history](data/downloads.csv)
 
-GitHub Actions refreshes the English and Russian profile daily at 12:00 Moscow time (09:00 UTC). The profile repository contains only the two README files.
+GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (09:00 UTC). The profile repository contains only localized README files.
 
 ![Download history](data/downloads.png)
 
@@ -11,6 +11,9 @@ GitHub Actions refreshes the English and Russian profile daily at 12:00 Moscow t
 - Downloads combine public counts from Modrinth, SpigotMC.ru, SpigotMC.org and files attached to public GitHub releases. Some paid resources hide their counts, so the total is a lower bound.
 - The resource count groups matching names across platforms. The weighted average plugin rating is rounded to one decimal place. The four latest public ratings link to the original reviews on both Spigot sites. Written reviews are counted separately.
 - The five most recently updated projects each appear once, with their latest release.
+- Release activity groups matching project and version pairs across public releases, Modrinth versions and Spigot version histories. The chart covers 30 calendar days in Moscow time.
+- Public views combine the counters on SpigotMC.ru resource pages with all public [hPlugin posts](https://t.me/s/hplugin) that display counts. Telegram rounds large numbers. The profile counter is separate and views can repeat.
+- Review cards show the original authors’ words, including line breaks. Long reviews expand in place.
 - A missing source keeps its last known count. Modrinth falls back to 4,500. Only complete readings enter the 30-day chart.
 
 The charts use [Unbounded](brand/OFL.txt). The workflow updates data here and edits only the marked metrics, graph and release sections of both profile files.

@@ -7,6 +7,8 @@ import time
 from growth import build
 from sections import RAW, refresh
 from stats import collect
+from stats.activity import activity
+from languages import FILES, CHARTS
 
 
 AGENT = "He3HaukaX-Profile/1.0 (https://github.com/2twofactorauth3-star/profile-stats)"
@@ -14,17 +16,16 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 PROFILE = ROOT / "profile"
 RESULT = ROOT / "snapshot.json"
-FILES = ["README.md", "README_RU.md"]
 
 
 def update_text(data, revision, write=False):
     updates = {}
-    for filename in FILES:
+    for filename, lang in FILES.items():
         path = PROFILE / filename
         if path.is_symlink() or not path.is_file():
             raise ValueError(f"Expected a regular {filename}")
         old = path.read_text(encoding="utf-8")
-        new = refresh(old, data, revision, filename == "README_RU.md")
+        new = refresh(old, data, revision, lang)
         if old != new:
             updates[path] = new
     if write:
@@ -43,6 +44,10 @@ def prepare():
         print("::warning::Review count is incomplete")
     if len(data["stale"]) == 4:
         raise RuntimeError("All four sources are unavailable")
+    activity(data, AGENT)
+    print("Resource pages and views", data["viewed"], data["view_count"])
+    print("Telegram", data["telegram"])
+    print("Releases", data["activity"])
     update_text(data, "0" * 40)
     build(DATA, data)
     RESULT.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -65,7 +70,7 @@ def verify_chart(revision, name):
 
 def publish(revision):
     data = json.loads(RESULT.read_bytes())
-    for name in ("downloads.png", "downloads-ru.png"):
+    for name in CHARTS:
         verify_chart(revision, name)
     update_text(data, revision, write=True)
 
