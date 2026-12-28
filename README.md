@@ -25,3 +25,35 @@ All-time activity is visible by default. Annual sections start in 2025, the firs
 - Matching project and version pairs count once, on the earliest publication date found. The first recorded release marks the project's debut. Releases and posts use Moscow time. GitHub days follow the public calendar.
 - Telegram views belong to the posts published in each year. These counts continue to change as older posts receive views.
 - Annual download changes use the difference between dated readings, starting with the previous December 31 reading when available. Coverage starts on 27 December 2026. A year without two readings has no growth figure.
+
+<details>
+<summary>Technology icons and credits</summary>
+
+[Desktop](brand/stack.png) · [Mobile](brand/stack-mobile.png) · [Unbounded](brand/OFL.txt)
+
+[Devicon](https://github.com/devicons/devicon) and project artwork. Some marks are tinted for contrast. Mineflayer and Adventure use their project groups’ icons. CraftBukkit uses an adapted bucket. NullCordX, NMS, NBT, MiniMessage, JDBC and JMH use custom symbols.
+
+[Cargo](https://doc.rust-lang.org/cargo/images/Cargo-Logo-Small.png) · [esbuild](https://esbuild.github.io/favicon.svg) · [Paper](https://papermc.io/software/paper/) · [Folia](https://papermc.io/software/folia/) · [Spigot](https://static.spigotmc.org/img/spigot-og.png) · [Bukkit](https://getbukkit.org/apple-touch-icon.png) · [Leaf](https://www.leafmc.one/logo.png) · [Fabric](https://fabricmc.net/assets/logo.png) · [Velocity](https://papermc.io/software/velocity/) · [BungeeCord](https://www.spigotmc.org/wiki/bungeecord/) · [Waterfall](https://papermc.io/software/waterfall/) · [H2](https://www.h2database.com/html/images/h2-logo-2.png) · [HSQLDB](https://hsqldb.org/images/hypersql_logo.png) · [WebSocket](https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/websocket.svg) · [aiohttp](https://docs.aiohttp.org/en/stable/_static/aiohttp-plain.svg) · [aiogram](https://docs.aiogram.dev/en/latest/_static/logo.png) · [Mineflayer](https://github.com/PrismarineJS.png?size=160) · [Netty](https://github.com/netty.png?size=160) · [Mixin](https://raw.githubusercontent.com/SpongePowered/Mixin/master/docs/javadoc/resources/logo.png) · [Adventure](https://github.com/KyoriPowered.png?size=160) · [PlaceholderAPI](https://wiki.placeholderapi.com/assets/img/favicons/android-chrome-512x512.png) · [LuckPerms](https://luckperms.net/logo.png) · [WorldEdit](https://cdn.modrinth.com/data/1u6JkXh5/30698991048ced77e60c4e8284007d3782f2e6a3_96.webp) · [WorldGuard](https://cdn.modrinth.com/data/DKY9btbd/e1281ffadc4e194780bd31eb89ae6ea2537ec41b_96.webp) · [ViaVersion](https://viaversion.com/images/viaversion.png) · [HikariCP](https://raw.githubusercontent.com/wiki/brettwooldridge/HikariCP/Hikari.png) · [Lettuce](https://avatars.githubusercontent.com/u/25752188?v=4) · [Caffeine](https://raw.githubusercontent.com/ben-manes/caffeine/master/wiki/logo.png) · [Mockito](https://raw.githubusercontent.com/mockito/mockito.github.io/master/img/logo%402x.png) · [Docker Compose](https://raw.githubusercontent.com/docker/compose/main/logo.png)
+
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+</details>
