@@ -9,6 +9,7 @@ from time import time
 from spigot import ORG, RU
 
 from . import catalog
+from .builtbybit import builtbybit
 from .platforms import github, modrinth
 from .reviews import update_cache
 
@@ -19,6 +20,7 @@ SOURCES = {
     "org": lambda agent: catalog.catalog(ORG, agent),
     "modrinth": modrinth,
     "github": github,
+    "builtbybit": builtbybit,
 }
 
 
@@ -73,12 +75,15 @@ def summarize(data, agent, stale):
     downloads = {key: item["downloads"] for key, item in data.items()}
     if "modrinth" in stale:
         downloads["modrinth"] = 4500
-    return dict(resources=len({identity(name) for name in projects}),
+    cached = "builtbybit" in stale
+    return dict(bbb_views=data["builtbybit"]["views"], bbb_cached=cached,
+                resources=len({identity(name) for name in projects}),
                 listings=len(projects), ratings=ratings, stars=float(points / ratings),
                 reviews=reviews, reviews_complete=covered == len(plugins),
                 releases=latest(records), recent=recent,
                 last_modrinth_downloads=data["modrinth"]["downloads"],
-                downloads=downloads, stale=stale, view_count=sum(views.values()), viewed=len(views),
+                downloads=downloads, stale=[k for k in stale if k != "builtbybit"],
+                view_count=sum(views.values()), viewed=len(views),
                 stars_github=data["github"].get("stars", 0), follows=data["modrinth"].get("follows", 0))
 
 

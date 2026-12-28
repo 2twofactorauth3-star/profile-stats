@@ -103,7 +103,7 @@ class ProfileTests(TestCase):
         with TemporaryDirectory() as root:
             folder = Path(root)
             path = folder / "downloads.csv"
-            path.write_text("date,modrinth,spigotmc_ru,spigotmc_org,github,total\n")
+            path.write_text("date,modrinth,spigotmc_ru,spigotmc_org,github,builtbybit,total\n")
             record(folder, data, today)
             history = record(folder, data, today)
             self.assertEqual(list(history), [today])

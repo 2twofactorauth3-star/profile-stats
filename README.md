@@ -8,13 +8,14 @@ GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (0
 
 ## How the numbers work
 
-- Downloads combine public counts from Modrinth, SpigotMC.ru, SpigotMC.org and files attached to public GitHub releases. Some paid resources hide their counts, so the total is a lower bound.
+- Downloads combine public counts from Modrinth, SpigotMC.ru, SpigotMC.org, BuiltByBit and files attached to public GitHub releases. Some paid resources hide their counts, so the total is a lower bound.
 - Sources are ranked by total downloads. Parentheses show changes since the previous complete daily reading. A dash means no comparable reading is available.
 - The resource count groups matching names across platforms. The weighted average plugin rating is rounded to one decimal place. The four latest public ratings link to the original reviews on both Spigot sites. Written reviews are counted separately.
 - The five most recently updated projects each appear once, with their latest release.
 - Release activity groups matching project and version pairs across public releases, Modrinth versions and Spigot version histories. The chart covers 30 calendar days in Moscow time.
-- Estimated views add public SpigotMC.ru and Telegram counters to estimates for Modrinth, SpigotMC.org and GitHub release assets. Changes compare both readings with the same conversion assumption and round each platform to the nearest view. If Modrinth is offline, its last observed download total feeds this estimate. Telegram rounds large numbers. Repeat views can count and the GitHub profile badge stays separate.
+- Estimated views add public SpigotMC.ru, BuiltByBit and Telegram counters to estimates for Modrinth, SpigotMC.org and GitHub release assets. Changes compare both readings with the same conversion assumption and round each platform to the nearest view. If Modrinth is offline, its last observed download total feeds this estimate. Telegram rounds large numbers. Repeat views can count and the GitHub profile badge stays separate.
 - Review cards show the original authors’ words, including line breaks. Long reviews expand in place.
+- BuiltByBit uses the [public creator catalog](https://builtbybit.com/creators/he3haukax.586493/) and the counters on published resource pages. If the catalog is unavailable, the last verified counts stay visible without a daily delta. New sources have no change until a second reading.
 - A missing source keeps its last known count. Modrinth falls back to 4,500. Only complete readings enter the 30-day chart.
 
 The charts use [Unbounded](brand/OFL.txt), with [Arabic](brand/NotoSansArabic-OFL.txt) and [Chinese](brand/NotoSansSC-OFL.txt) subsets for unsupported scripts. The workflow updates data here and edits only the marked metrics, graph and release sections of all six profile files.

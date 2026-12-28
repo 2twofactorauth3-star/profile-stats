@@ -65,7 +65,7 @@ def save(path, data):
 def activity(stats, agent):
     today = datetime.now(MSK).date()
     start = today - timedelta(days=29)
-    sources = [json.loads((DATA / f"{key}.json").read_bytes()) for key in ("ru", "org", "github", "modrinth")]
+    sources = [json.loads((DATA / f"{key}.json").read_bytes()) for key in ("ru", "org", "github", "modrinth", "builtbybit")]
     rows = [r for source in sources for r in source["releases"]]
     spigot = [r for r in rows if r["source"].startswith("SpigotMC.")]
     history, partial = get_history(agent, spigot)

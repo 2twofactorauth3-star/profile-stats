@@ -66,4 +66,9 @@ def measured_changes(report, history):
         dates = before + days
         if len(dates) > 1:
             start, end = dates[0], dates[-1]
-            row["growth"] = [start.isoformat(), end.isoformat(), history[end][-1] - history[start][-1]]
+            change = history[end][-1] - history[start][-1]
+            for i, initial in enumerate(history[start][:-1]):
+                if initial is None:
+                    first = next((history[d][i] for d in dates if history[d][i] is not None), 0)
+                    change -= first
+            row["growth"] = [start.isoformat(), end.isoformat(), change]

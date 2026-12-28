@@ -15,10 +15,10 @@ class ChangeTests(TestCase):
         with TemporaryDirectory() as temp:
             path = Path(temp)
             baseline = date.today() - timedelta(days=1)
-            (path / "downloads.csv").write_text(f"date,m,r,o,g,total\n{baseline},1,2,3,4,10\n")
+            (path / "downloads.csv").write_text(f"date,m,r,o,g,b,total\n{baseline},1,2,3,4,5,15\n")
             with patch("growth.dashboard"), patch("growth.annual_chart"):
                 build(path, data)
-            self.assertEqual(sum(data["download_changes"].values()), sum(data["downloads"].values()) - 10)
+            self.assertEqual(sum(data["download_changes"].values()), sum(data["downloads"].values()) - 15)
 
     def test_repeated_refresh_uses_previous_day_and_same_rate(self):
         data = snapshot()

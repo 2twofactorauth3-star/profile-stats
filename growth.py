@@ -17,8 +17,9 @@ def record(folder, stats, today):
         history = {}
         for row in reader:
             day = date.fromisoformat(row[0])
-            nums = list(map(int, row[1:]))
-            if len(nums) != 5 or sum(nums[:-1]) != nums[-1] or min(nums) < 0:
+            nums = [int(x) if x else None for x in row[1:]]
+            known = [n for n in nums[:-1] if n is not None]
+            if len(nums) != len(KEYS) + 1 or sum(known) != nums[-1] or min(known) < 0:
                 raise ValueError("Invalid daily measurement")
             history[day] = nums
     if not stats["stale"]:

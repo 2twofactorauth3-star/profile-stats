@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "name": "hAntiLagMachines",
+      "url": "https://builtbybit.com/resources/hantilagmachines.139775/",
+      "version": "1.0",
+      "date": "2026-12-25",
+      "downloads": 4,
+      "views": 50
+    },
+    {
+      "name": "EcoLobbyFolia",
+      "url": "https://builtbybit.com/resources/ecolobbyfolia.139729/",
+      "version": "1.5.0.5-v1.3",
+      "date": "2026-12-02",
+      "downloads": 1,
+      "views": 70
+    }
+  ],
+  "projects": [
+    "hAntiLagMachines",
+    "EcoLobbyFolia"
+  ],
+  "releases": [
+    {
+      "name": "hAntiLagMachines",
+      "url": "https://builtbybit.com/resources/hantilagmachines.139775/",
+      "version": "1.0",
+      "stamp": 1798156800,
+      "source": "BuiltByBit"
+    },
+    {
+      "name": "EcoLobbyFolia",
+      "url": "https://builtbybit.com/resources/ecolobbyfolia.139729/",
+      "version": "1.5.0.5-v1.3",
+      "stamp": 1796169600,
+      "source": "BuiltByBit"
+    }
+  ],
+  "downloads": 5,
+  "views": 120
+}

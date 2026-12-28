@@ -7,6 +7,7 @@ from languages import number, display_date, word
 from dashboard import rating
 from download_counts import ranking, breakdown
 from recap import yearbook
+from stats.builtbybit import AUTHOR
 from view_totals import view_description
 
 
@@ -18,6 +19,7 @@ SOURCES = {
     "SpigotMC.ru": "https://spigotmc.ru/resources/authors/he3haukax.64362/",
     "SpigotMC.org": "https://www.spigotmc.org/resources/authors/dsad12d.2078385/",
     "GitHub": "https://github.com/hPlugin?tab=repositories",
+    "BuiltByBit": AUTHOR,
 }
 HOSTS = {urlsplit(link).hostname for link in SOURCES.values()}
 

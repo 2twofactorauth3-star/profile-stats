@@ -12,8 +12,8 @@ class DownloadTests(TestCase):
         self.day = date(2026, 12, 28)
         self.stats = snapshot()
         self.stats["downloads"] = dict(ru=105, org=205, github=84, modrinth=192)
-        self.history = {self.day - timedelta(days=1): [188, 100, 203, 70, 561],
-                        self.day: [192, 105, 205, 84, 586]}
+        self.history = {self.day - timedelta(days=1): [188, 100, 203, 70, None, 561],
+                        self.day: [192, 105, 205, 84, None, 586]}
 
     def test_repeated_run_and_new_leader(self):
         compare(self.stats, self.history, self.day)

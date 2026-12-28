@@ -6,6 +6,7 @@ PLATFORMS = {
     "ru": "SpigotMC.ru",
     "org": "SpigotMC.org",
     "github": "GitHub",
+    "builtbybit": "BuiltByBit",
 }
 KEYS = tuple(PLATFORMS)
 
@@ -15,8 +16,13 @@ def compare(stats, history, today):
     changes = {}
     if previous:
         for index, key in enumerate(KEYS):
-            if key not in stats.get("stale", []):
-                changes[key] = stats["downloads"][key] - history[previous][index]
+            if key not in stats["downloads"] or key in stats.get("stale", []):
+                continue
+            if key == "builtbybit" and stats.get("bbb_cached"):
+                continue
+            value = history[previous][index]
+            if value is not None:
+                changes[key] = stats["downloads"][key] - value
     stats["download_changes"] = changes
     stats["change_period"] = f"{previous:%d.%m} – {today:%d.%m}" if previous else ""
 
@@ -24,7 +30,7 @@ def compare(stats, history, today):
 def ranking(stats):
     counts = stats["downloads"]
     changes = stats.get("download_changes", {})
-    keys = sorted(KEYS, key=counts.get, reverse=True)
+    keys = sorted(counts, key=counts.get, reverse=True)
     return [(key, PLATFORMS[key], counts[key], changes.get(key)) for key in keys]
 
 

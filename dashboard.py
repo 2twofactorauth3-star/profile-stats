@@ -31,10 +31,10 @@ def downloads(stats, history, lang):
     total = number(sum(stats["downloads"].values()), lang) + "+"
     changes = stats.get("download_changes", {})
     note = stats.get("change_period", "")
-    if len(changes) == len(stats["downloads"]):
+    if changes and not stats["stale"]:
         note = f'{sum(changes.values()):+d}  ·  {note}'
     card = Card(word(lang, "volume"), total, note, GOLD, "download")
-    colors = {"modrinth": GREEN, "ru": PINK, "org": BLUE, "github": GOLD}
+    colors = {"modrinth": GREEN, "ru": PINK, "org": BLUE, "github": GOLD, "builtbybit": "#66e3e1"}
     rows = ranking(stats)
     parts = [(name, count, colors[key]) for key, name, count, _ in rows]
     chart = len(dates) >= 3
@@ -43,14 +43,15 @@ def downloads(stats, history, lang):
         span = (dates[-1] - dates[0]).days
         positions = [(day - dates[0]).days / span for day in dates]
         card.plot(series, [], positions, bottom=292)
+    width = 930 / len(rows)
     for i, (key, name, count, change) in enumerate(rows):
-        x = 151 + i * 232
+        x = 35 + (i + 0.5) * width
         y = 332 if chart else 288
-        card.text(x, y, name, 23, colors[key], "mm", limit=218)
+        card.text(x, y, name, 23, colors[key], "mm", limit=width - 10)
         amount = number(count, lang).replace("\u202f", " ")
         delta = delta_text(change, lang).replace("\u202f", " ")
         size = 27 if chart else 29
-        while font("Unbounded-Medium", size).getlength(f"{amount} {delta}") > 218:
+        while font("Unbounded-Medium", size).getlength(f"{amount} {delta}") > width - 10:
             size -= 1
         face = font("Unbounded-Medium", size)
         left = x - face.getlength(f"{amount} {delta}") / 2
@@ -82,16 +83,16 @@ def audience(data, lang):
     card = Card(word(lang, "audience"), count, note, BLUE, "views")
     measured, estimates = view_counts(data)
     colors = {"Telegram": "#bc9afa", "SpigotMC.ru": PINK, "Modrinth": GREEN,
-              "SpigotMC.org": BLUE, "GitHub": GOLD}
+              "SpigotMC.org": BLUE, "GitHub": GOLD, "BuiltByBit": "#66e3e1"}
     parts = [(name, value, colors[name]) for name, value in {**measured, **estimates}.items()]
     distribution(card, parts, 183)
-    card.text(44, 236, word(lang, "counters"), 23, limit=420)
+    card.text(44, 236, word(lang, "counters"), 23, limit=421)
     card.text(520, 236, word(lang, "modeled"), 23, limit=433)
     card.pen.line((492, 225, 492, 385), "#213246", 2)
     for i, (name, value, color) in enumerate(parts):
         direct = i < len(measured)
         x = 45 if direct else 518
-        y = 282 + 48 * (i if direct else i - len(measured))
+        y = 274 + 42 * (i if direct else i - len(measured))
         card.text(x, y, name, 23, color, limit=182)
         label = number(value, lang).replace("\u202f", " ")
         change = changes.get(name)
@@ -104,7 +105,7 @@ def audience(data, lang):
         card.text(left - 8, y, label, size, WHITE, "rm")
         card.text(left, y, delta, size, tint)
     stats = f'{word(lang, "followers")} · {number(tg["subscribers"], lang)}'
-    card.text(45, 378, stats, 23, limit=430)
+    card.text(45, 392, f"Telegram · {stats}", 19, limit=435)
     return card
 
 

@@ -11,6 +11,8 @@ MODELED = {"modrinth": "Modrinth", "org": "SpigotMC.org", "github": "GitHub"}
 
 def inputs(data):
     current = {"Telegram": data["telegram"]["views"], "SpigotMC.ru": data["view_count"]}
+    if "bbb_views" in data:
+        current["BuiltByBit"] = data["bbb_views"]
     for key, name in MODELED.items():
         count = data["downloads"][key]
         if key == "modrinth" and key in data.get("stale", []):
@@ -26,7 +28,7 @@ def counts(values):
 
 def view_counts(data):
     values = counts(inputs(data))
-    measured = {name: values[name] for name in ("Telegram", "SpigotMC.ru")}
+    measured = {name: values[name] for name in values if name not in MODELED.values()}
     order = sorted(MODELED.values(), key=values.get, reverse=True)
     estimated = {name: values[name] for name in order}
     return measured, estimated
@@ -47,7 +49,9 @@ def record_views(folder, data, today):
     if baseline:
         old = counts(history[baseline])
         now = counts(current)
-        data["view_changes"] = {name: now[name] - old[name] for name in now}
+        data["view_changes"] = {name: now[name] - old[name] for name in now if name in old}
+        if data.get("bbb_cached"):
+            data["view_changes"].pop("BuiltByBit", None)
         if "T" in baseline:
             data["view_period"] = f"{today:%d.%m} · {baseline[11:16]}"
         else:
