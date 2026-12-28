@@ -4,11 +4,12 @@ import json
 import sys
 import time
 
-from growth import build
+from concurrent.futures import ThreadPoolExecutor
+from growth import build, names
 from sections import RAW, refresh
 from stats import collect
 from stats.activity import activity
-from languages import FILES, CHARTS
+from languages import FILES
 
 
 AGENT = "He3HaukaX-Profile/1.0 (https://github.com/2twofactorauth3-star/profile-stats)"
@@ -72,8 +73,8 @@ def verify_chart(revision, name):
 
 def publish(revision):
     data = json.loads(RESULT.read_bytes())
-    for name in CHARTS + [f"recap-{key}.png" for key in data["recap"]]:
-        verify_chart(revision, name)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(lambda name: verify_chart(revision, name), names(data)))
     update_text(data, revision, write=True)
 
 

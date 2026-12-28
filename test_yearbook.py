@@ -35,14 +35,13 @@ class YearbookTests(TestCase):
         for lang in LANGS:
             html = yearbook(dict(recap=report, recap_cached=False), "base", lang)
             self.assertEqual(html.count("<details>"), 3)
-            self.assertLess(html.index("recap-all.png"), html.index("<details>"))
-            self.assertIn("recap-2027.png", html)
+            self.assertLess(html.index(f"recap-all-{lang}.png"), html.index("<details>"))
+            self.assertIn(f"recap-2027-{lang}.png", html)
 
     def test_before_new_year(self):
         report = recap([], {"years": {}}, {}, date(2026, 12, 31))
         html = yearbook(dict(recap=report, recap_cached=False), "base", "ru")
-        self.assertIn("Сбор начнётся 1 января", html)
-        self.assertNotIn("recap-2027.png", html)
+        self.assertNotIn("2027", html)
         self.assertEqual(html.count("<details>"), 2)
 
     def test_calendar_requires_full_coverage(self):

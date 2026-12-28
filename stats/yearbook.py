@@ -37,6 +37,7 @@ def recap(events, channel, calendar, today):
         github = [calendar.get(str(year)) for year in span]
         posts = [channel["years"].get(str(year), {}) for year in span]
         totals = dict(
+            through=today.isoformat(),
             releases=[months[year, i] for year in span for i in range(1, 13)],
             projects=len(projects),
             new=sum(first[name].year in span for name in projects),
@@ -45,6 +46,7 @@ def recap(events, channel, calendar, today):
             contributions=[n for row in github for n in row["months"]] if all(github) else [],
             active=sum(row["days"] for row in github) if all(github) else None,
             posts=[n for row in posts for n in row.get("months", [0] * 12)],
+            readership=[n for row in posts for n in row.get("readership", [0] * 12)],
             views=sum(row.get("views", 0) for row in posts),
         )
         output[str(period or "all")] = totals

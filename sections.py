@@ -1,11 +1,10 @@
 from datetime import date, datetime, timezone
-from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 import re
 from urllib.parse import quote, quote_plus, urlsplit
 
-from languages import number, display_date, word, filename
-from dashboard import dashboard
+from languages import number, display_date, word
+from dashboard import rating
 from recap import yearbook
 
 
@@ -21,18 +20,18 @@ SOURCES = {
 HOSTS = {urlsplit(link).hostname for link in SOURCES.values()}
 
 
-def metric_block(data, lang):
-    formatted = number(sum(data["downloads"].values()), lang)
-    rounded = Decimal(str(data["stars"])).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
-    stars = str(rounded).replace(".", "," if lang in ("ru", "es", "fr") else ".")
-    reviews = str(data["reviews"]) + ("" if data["reviews_complete"] else "+")
-    links = " · ".join(f'<a href="{url}">{name}</a>' for name, url in SOURCES.items())
-    stats = [("resources", data["resources"]), ("reviews", reviews), ("ratings", data["ratings"])]
-    row = " · ".join(f'{word(lang, key)} <strong dir="ltr">{val}</strong>' for key, val in stats)
-    direction = ' dir="rtl"' if lang == "ar" else ""
-    return (f'<p align="center"{direction}>\n'
-            f'  <strong><span dir="ltr">{formatted}+</span> {word(lang, "downloads")}</strong> ({links})<br />\n'
-            f'  {row} · ★ <strong dir="ltr">{stars}/5</strong>\n</p>')
+def metric_block(data, lang, base=""):
+    total = number(sum(data["downloads"].values()), lang)
+    tg = data["telegram"]
+    views = number(tg["views"] + data.get("view_count", 0), lang)
+    alt = f'{word(lang, "volume")} {total}+ · {word(lang, "audience")} ≈{views} · ★ {rating(data, lang)}'
+    links = [f'<a href="{url}">{name}</a>' for name, url in SOURCES.items()]
+    links.append(f'<a href="https://t.me/hplugin/{tg["peak"]}">{word(lang, "top")}</a>')
+    counter = "https://komarev.com/ghpvc/?username=2twofactorauth3-star"
+    counter += f'&amp;label={quote_plus(word(lang, "profile"))}&amp;color=885100&amp;style=flat-square'
+    return (f'<img src="{base}/overview-{lang}.png" width="100%" alt="{alt}" />\n'
+            f'<p align="center"><sub>{" · ".join(links)}</sub>　'
+            f'<img src="{counter}" alt="{word(lang, "profile")}" /></p>')
 
 
 def quotation(review, lang):
@@ -105,24 +104,14 @@ def release_table(data, lang):
     return "\n".join(rows)
 
 
-def graph(data, revision, lang):
-    base = f"{RAW}/{revision}/data"
-    text = word(lang, "notes")
-    if data["stale"]:
-        text += " · " + word(lang, "stale")
-    direction = ' dir="rtl"' if lang == "ar" else ""
-    return (f'<img src="{base}/{filename(lang)}" width="100%" alt="{word(lang, "alt")}" />\n'
-            f'<p{direction}><sub>{text}</sub></p>\n\n' + dashboard(data, base, lang)
-            + "\n\n" + yearbook(data, base, lang))
-
-
 def blocks(data, revision, lang):
     if not re.fullmatch(r"[a-f0-9]{40}", revision):
         raise ValueError("Expected a complete media revision")
+    base = f"{RAW}/{revision}/data"
     return {
-        "metrics": metric_block(data, lang) + "\n\n" + rating_cards(data["recent"], lang),
+        "metrics": metric_block(data, lang, base),
         "releases": release_table(data, lang),
-        "graph": graph(data, revision, lang),
+        "graph": yearbook(data, base, lang) + "\n\n" + rating_cards(data["recent"], lang),
     }
 
 

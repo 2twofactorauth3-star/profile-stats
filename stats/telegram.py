@@ -45,8 +45,9 @@ def by_year(seen):
     for key, (views, stamp) in sorted(seen.items()):
         year = stamp[:4]
         month = int(stamp[5:7]) - 1
-        row = years.setdefault(year, dict(months=[0] * 12, views=0, peak_views=-1))
+        row = years.setdefault(year, dict(months=[0] * 12, readership=[0] * 12, views=0, peak_views=-1))
         row["months"][month] += 1
+        row["readership"][month] += views
         row["views"] += views
         if views > row["peak_views"]:
             row.update(peak=key, peak_views=views)

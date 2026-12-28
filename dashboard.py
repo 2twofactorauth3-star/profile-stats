@@ -1,62 +1,112 @@
-from urllib.parse import quote_plus
+from datetime import date, timedelta
+from decimal import Decimal, ROUND_HALF_UP
 
+from PIL import Image, ImageDraw
+
+from cards import Card, GOLD, PINK, GREEN, BLUE, WHITE, grid, star
 from languages import number, word
 
 
-def dashboard(data, base, lang):
-    def title(key):
-        return word(lang, key)
+def rating(data, lang):
+    score = Decimal(str(data["stars"])).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    return str(score).replace(".", "," if lang in ("ru", "es", "fr") else ".") + "/5"
 
-    def value(key, count, approximate=False):
-        prefix = "≈" if approximate else ""
-        return f'{title(key)} <strong dir="ltr">{prefix}{number(count, lang)}</strong>'
 
-    stats = data["activity"]
-    days = stats["days"]
-    total = number(sum(days), lang)
-    if stats["partial"]:
-        total += "+"
-    period = " · ".join([
-        f'{title("versions")} <strong dir="ltr">{total}</strong>',
-        value("projects", stats["projects"]),
-        value("active", sum(n > 0 for n in days)),
-    ])
+def distribution(card, parts, y):
+    total = sum(v for _, v, _ in parts)
+    cursor = 45
+    for _, value, color in parts:
+        width = round(910 * value / max(1, total))
+        if width > 6:
+            card.pen.rounded_rectangle((cursor, y, cursor + width - 6, y + 15), 6, color)
+        cursor += width
+
+
+def downloads(stats, history, lang):
+    end = max(history)
+    dates = sorted(d for d in history if d > end - timedelta(days=30))
+    series = [history[d][-1] for d in dates]
+    total = number(sum(stats["downloads"].values()), lang) + "+"
+    change = series[-1] - series[0]
+    note = f'{change:+,}'.replace(",", " ") + f"  ·  {dates[0]:%d.%m} – {end:%d.%m}"
+    card = Card(word(lang, "volume"), total, note if len(dates) > 1 else "", GOLD, "download")
+    parts = [(name, stats["downloads"][key], color) for key, name, color in (
+        ("modrinth", "Modrinth", GREEN), ("ru", "SpigotMC.ru", PINK),
+        ("org", "SpigotMC.org", BLUE), ("github", "GitHub", GOLD))]
+    if len(dates) >= 3:
+        distribution(card, parts, 173)
+        positions = [(day - dates[0]).days / (end - dates[0]).days for day in dates]
+        card.plot(series, [], positions)
+        for i, (name, value, color) in enumerate(parts):
+            x = 45 + 231 * i
+            card.text(x + 106, 365, name, 20, color, "mm", limit=219)
+            card.text(x + 106, 392, number(value, lang), 23, WHITE, "mm", limit=219)
+    else:
+        distribution(card, parts, 202)
+        for i, (name, value, color) in enumerate(parts):
+            x, y = 55 + 468 * (i % 2), 277 + 73 * (i // 2)
+            card.pen.ellipse((x - 8, y - 7, x + 6, y + 7), color)
+            card.text(x + 25, y, name, 25)
+            card.text(x + 415, y, number(value, lang), 27, WHITE, "rm")
+    return card
+
+
+def recent(data, lang):
+    info = data["activity"]
+    start = date.fromisoformat(info["start"])
+    values = info["days"]
+    total = str(sum(values)) + ("+" if info["partial"] else "")
+    peak = start + timedelta(days=values.index(max(values)))
+    note = f'{word(lang, "high")}  ·  {peak:%d.%m}  ·  {max(values)}' if max(values) else ""
+    card = Card(word(lang, "recent"), total, note, PINK, "pulse")
+    card.plot(values, [(i, f"{start + timedelta(days=i):%d.%m}") for i in (0, 7, 14, 21, 29)])
+    return card
+
+
+def audience(data, lang):
     tg = data["telegram"]
-    combined = number(data["view_count"] + tg["views"], lang)
-    channel = number(tg["views"], lang)
-    resources = number(data["view_count"], lang)
-    peak = f'<a href="https://t.me/hplugin/{tg["peak"]}">{title("top")}</a>'
-    peak += f' <strong dir="ltr">≈{number(tg["peak_views"], lang)}</strong>'
-    counter = "https://komarev.com/ghpvc/?username=2twofactorauth3-star"
-    counter += f'&amp;label={quote_plus(title("profile"))}&amp;color=885100&amp;style=flat-square'
-    note = title("details")
-    if tg.get("cached"):
-        note += " · Telegram — " + title("stale")
-    direction = ' dir="rtl"' if lang == "ar" else ""
-    return f'''<h3{direction}>{title("activity")}</h3>
+    count = "≈" + number(tg["views"] + data["view_count"], lang)
+    note = f'{word(lang, "followers")}  ·  {number(tg["subscribers"], lang)}'
+    card = Card(word(lang, "audience"), count, note, BLUE, "views")
+    parts = [("Telegram", tg["views"], BLUE), ("SpigotMC.ru", data["view_count"], GREEN)]
+    distribution(card, parts, 202)
+    for i, (name, value, color) in enumerate(parts):
+        y = 277 + 72 * i
+        card.pen.ellipse((47, y - 7, 61, y + 7), color)
+        card.text(80, y, name, 28, WHITE)
+        label = "posts" if i == 0 else "pages"
+        quantity = tg["posts"] if i == 0 else data["viewed"]
+        card.text(370, y, f'{word(lang, label)} · {quantity}', 24, limit=340)
+        card.text(950, y, number(value, lang), 30, WHITE, "rm")
+    return card
 
-<p align="center"{direction}>{period}</p>
-<img src="{base}/releases.png" width="100%" alt="{title("activity")}" />
 
-<h3{direction}>{title("views")} · <strong dir="ltr">≈{combined}</strong></h3>
+def ratings(data, lang):
+    note = f'{word(lang, "ratings")}  ·  {data["ratings"]}'
+    card = Card(word(lang, "rating"), rating(data, lang), note, GREEN, "stars")
+    for i in range(5):
+        x = 89 + i * 114
+        card.pen.polygon(star(x, 239, 42), "#203349")
+        layer = Image.new("RGBA", (90, 90))
+        ImageDraw.Draw(layer).polygon(star(45, 45, 42), GOLD)
+        width = round(min(1, max(0, data["stars"] - i)) * 90)
+        if width:
+            card.image.alpha_composite(layer.crop((0, 0, width, 90)), (x - 45, 194))
+    card.text(948, 239, f'{word(lang, "reviews")} · {data["reviews"]}', 26, WHITE, "rm", limit=320)
+    entries = [(word(lang, "items"), data["resources"]), ("GitHub", data["stars_github"]),
+               ("Modrinth", data["follows"])]
+    for i, (name, value) in enumerate(entries):
+        x = 45 + i * 315
+        if i == 1:
+            card.pen.polygon(star(x + 13, 346, 14), GOLD)
+        if i == 2:
+            card.pen.ellipse((x + 5, 332, x + 20, 346), GREEN)
+            card.pen.rounded_rectangle((x, 349, x + 25, 359), 5, GREEN)
+        card.text(x + (33 if i else 0), 346, name, 25, limit=175)
+        card.text(x + 267, 346, value, 30, WHITE, "rm")
+    return card
 
-<table>
-  <tr>
-    <td width="50%" valign="top"{direction}>
-      <strong><a href="https://t.me/hplugin">Telegram · hPlugin</a></strong> · <strong dir="ltr">≈{channel}</strong><br />
-      {value("posts", tg["posts"])} · {value("followers", tg["subscribers"], True)}<br />
-      {value("average", round(tg["views"] / tg["posts"]), True)}<br />
-      {peak}
-    </td>
-    <td width="50%" valign="top"{direction}>
-      <strong><a href="https://spigotmc.ru/resources/authors/he3haukax.64362/">SpigotMC.ru</a></strong> · <strong dir="ltr">{resources}</strong><br />
-      {value("pages", data["viewed"])}<br />
-      GitHub · {value("stars", data["stars_github"])}<br />
-      Modrinth · {value("links", data["follows"])}
-    </td>
-  </tr>
-</table>
 
-<p{direction}><sub>{note}</sub></p>
-
-<p align="center"><img src="{counter}" alt="{title("profile")}" /></p>'''
+def dashboard(path, data, history, lang):
+    grid([downloads(data, history, lang), recent(data, lang),
+          audience(data, lang), ratings(data, lang)], path)

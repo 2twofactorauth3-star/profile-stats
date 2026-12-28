@@ -89,7 +89,7 @@ class ProfileTests(TestCase):
             source += "\n<!-- graph --><!-- /graph -->\nend"
             updated = refresh(source, data, "1" * 40, lang)
             self.assertEqual(updated.count("⭐"), 4)
-            self.assertIn("releases.png", updated)
+            self.assertIn(f"overview-{lang}.png", updated)
             self.assertIn("https://t.me/hplugin", updated)
             self.assertTrue(updated.startswith("intro\n"))
             self.assertTrue(updated.endswith("\nend"))

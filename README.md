@@ -4,7 +4,7 @@
 
 GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (09:00 UTC). The profile repository contains only localized README files.
 
-![Download history](data/downloads.png)
+![Overview](data/overview-en.png)
 
 ## How the numbers work
 
@@ -16,7 +16,7 @@ GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (0
 - Review cards show the original authors’ words, including line breaks. Long reviews expand in place.
 - A missing source keeps its last known count. Modrinth falls back to 4,500. Only complete readings enter the 30-day chart.
 
-The charts use [Unbounded](brand/OFL.txt). The workflow updates data here and edits only the marked metrics, graph and release sections of all six profile files.
+The charts use [Unbounded](brand/OFL.txt), with [Arabic](brand/NotoSansArabic-OFL.txt) and [Chinese](brand/NotoSansSC-OFL.txt) subsets for unsupported scripts. The workflow updates data here and edits only the marked metrics, graph and release sections of all six profile files.
 
 ## Year in review
 
