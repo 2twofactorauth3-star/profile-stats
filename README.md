@@ -2,7 +2,7 @@
 
 [Profile](https://github.com/hPlugin) · [Daily workflow](https://github.com/hPlugin/profile-stats/actions/workflows/daily.yml) · [Download history](data/downloads.csv)
 
-GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (09:00 UTC). The profile repository contains only localized README files.
+GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (09:00 UTC). The [experience cards](.github/workflows/monthly.yml) refresh on the 28th at 12:00 Moscow time. The baseline is 28 December 2026. Each language gains one month per completed monthly interval. The profile repository contains only localized README files.
 
 ![Overview](data/overview-en.png)
 
