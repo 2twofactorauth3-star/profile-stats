@@ -1,8 +1,15 @@
 from languages import number, word
 
 
-RATE_PERCENT = 5
+RATE_PERCENT = 7.5
 MODELED = {"modrinth": "Modrinth", "org": "SpigotMC.org", "github": "GitHub"}
+
+
+def rate_label(lang):
+    value = str(RATE_PERCENT)
+    if lang in ("ru", "es", "fr"):
+        value = value.replace(".", ",")
+    return value + "%"
 
 
 def view_counts(data):
@@ -12,7 +19,7 @@ def view_counts(data):
         count = data["downloads"][key]
         if key == "modrinth" and key in data.get("stale", []):
             count = data["last_modrinth_downloads"]
-        estimated[name] = count * 100 // RATE_PERCENT
+        estimated[name] = round(count * 100 / RATE_PERCENT)
     return measured, estimated
 
 
@@ -27,4 +34,4 @@ def view_description(data, lang):
     counters = ", ".join(f"{key} {number(n, lang)}" for key, n in measured.items())
     estimates = ", ".join(f"{key} ≈{number(n, lang)}" for key, n in estimated.items())
     return (f'{word(lang, "audience")} ≈{total} · {word(lang, "counters")} · {counters} · '
-            f'{word(lang, "modeled")} {RATE_PERCENT}% · {estimates}')
+            f'{word(lang, "modeled")} {rate_label(lang)} · {estimates}')

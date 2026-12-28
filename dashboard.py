@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw
 
 from cards import Card, GOLD, PINK, GREEN, BLUE, WHITE, grid, star
 from languages import number, word
-from view_totals import RATE_PERCENT, total_views, view_counts
+from view_totals import rate_label, total_views, view_counts
 
 
 def rating(data, lang):
@@ -74,7 +74,7 @@ def audience(data, lang):
              zip([*measured.items(), *estimates.items()], [BLUE, GREEN, GOLD, PINK, "#bc9afa"], strict=True)]
     distribution(card, parts, 183)
     card.text(44, 236, word(lang, "counters"), 23, limit=420)
-    card.text(520, 236, f'{word(lang, "modeled")} · {RATE_PERCENT}%', 23, limit=433)
+    card.text(520, 236, f'{word(lang, "modeled")} · {rate_label(lang)}', 23, limit=433)
     card.pen.line((495, 225, 495, 385), "#213246", 2)
     for i, (name, value, color) in enumerate(parts):
         direct = i < len(measured)
