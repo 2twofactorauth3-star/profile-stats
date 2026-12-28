@@ -248,14 +248,14 @@
     }
   ],
   "projects": [
-    "hAntiLagMachines",
     "hClans",
     "hEndermanFix",
-    "voicechat-addon",
-    "hPotionStack",
     "hLuckyBlock",
     "hEnderChest",
-    "hCaptureEvent"
+    "voicechat-addon",
+    "hAntiLagMachines",
+    "hCaptureEvent",
+    "hPotionStack"
   ],
   "follows": 7
 }
