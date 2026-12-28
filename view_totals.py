@@ -1,7 +1,7 @@
 from languages import number, word
 
 
-RATE_PERCENT = 7.5
+RATE_PERCENT = 3.5
 MODELED = {"modrinth": "Modrinth", "org": "SpigotMC.org", "github": "GitHub"}
 
 
