@@ -1,10 +1,11 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 import re
 import time
 from urllib.request import Request, urlopen
 
 
+MSK = timezone(timedelta(hours=3))
 URL = "https://t.me/s/hplugin"
 POST = re.compile(r'data-post="hplugin/(\d+)"', re.I)
 COUNT = re.compile(r'class="tgme_widget_message_views">([^<]+)</span>')
@@ -30,13 +31,26 @@ def posts(html):
             continue
         if not date:
             raise ValueError(f"No public counter or date for post {key}")
-        yield int(key), (number(count[1]), datetime.fromisoformat(date[1]).date().isoformat())
+        yield int(key), (number(count[1]), datetime.fromisoformat(date[1]).astimezone(MSK).date().isoformat())
 
 
 def page(url, agent):
     request = Request(url, headers={"User-Agent": agent})
     with urlopen(request, timeout=20) as response:
         return response.read().decode("utf-8")
+
+
+def by_year(seen):
+    years = {}
+    for key, (views, stamp) in sorted(seen.items()):
+        year = stamp[:4]
+        month = int(stamp[5:7]) - 1
+        row = years.setdefault(year, dict(months=[0] * 12, views=0, peak_views=-1))
+        row["months"][month] += 1
+        row["views"] += views
+        if views > row["peak_views"]:
+            row.update(peak=key, peak_views=views)
+    return years
 
 
 def archive(agent):
@@ -68,4 +82,4 @@ def archive(agent):
     return dict(posts=len(seen), views=sum(v[0] for v in seen.values()), subscribers=followers,
                 first=min(listed), last=max(seen), start=seen[min(seen)][1], end=seen[max(seen)][1],
                 without_counter=len(listed) - len(seen),
-                peak=peak, peak_views=seen[peak][0])
+                peak=peak, peak_views=seen[peak][0], years=by_year(seen))

@@ -11,6 +11,7 @@ from stats import ROOT, SOURCES, latest, summarize
 from stats.ratings import newest, parse_ratings, review_body
 from stats.telegram import number, posts
 from stats.activity import versions
+from stats.yearbook import recap
 from languages import LANGS
 import json
 
@@ -22,6 +23,8 @@ def snapshot():
         result = summarize(data, "test", [])
     result["activity"] = dict(days=[0] * 30, projects=0, partial=False)
     result["telegram"] = json.loads((ROOT / "telegram.json").read_bytes())
+    result["recap"] = recap([], result["telegram"], {}, date(2026, 12, 28))
+    result["recap_cached"] = False
     return result
 
 

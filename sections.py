@@ -6,6 +6,7 @@ from urllib.parse import quote, quote_plus, urlsplit
 
 from languages import number, display_date, word, filename
 from dashboard import dashboard
+from recap import yearbook
 
 
 RAW = "https://raw.githubusercontent.com/2twofactorauth3-star/profile-stats"
@@ -111,7 +112,8 @@ def graph(data, revision, lang):
         text += " · " + word(lang, "stale")
     direction = ' dir="rtl"' if lang == "ar" else ""
     return (f'<img src="{base}/{filename(lang)}" width="100%" alt="{word(lang, "alt")}" />\n'
-            f'<p{direction}><sub>{text}</sub></p>\n\n' + dashboard(data, base, lang))
+            f'<p{direction}><sub>{text}</sub></p>\n\n' + dashboard(data, base, lang)
+            + "\n\n" + yearbook(data, base, lang))
 
 
 def blocks(data, revision, lang):

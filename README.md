@@ -16,4 +16,12 @@ GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (0
 - Review cards show the original authors’ words, including line breaks. Long reviews expand in place.
 - A missing source keeps its last known count. Modrinth falls back to 4,500. Only complete readings enter the 30-day chart.
 
-The charts use [Unbounded](brand/OFL.txt). The workflow updates data here and edits only the marked metrics, graph and release sections of both profile files.
+The charts use [Unbounded](brand/OFL.txt). The workflow updates data here and edits only the marked metrics, graph and release sections of all six profile files.
+
+## Year in review
+
+All-time activity is visible by default. Annual sections start in 2025, the first year with public releases and posts. Each January a new section opens for the new year. The charts compare releases, Telegram posts and contributions from the public GitHub calendar by month.
+
+- Matching project and version pairs count once, on the earliest publication date found. The first recorded release marks the project's debut. Releases and posts use Moscow time. GitHub days follow the public calendar.
+- Telegram views belong to the posts published in each year. These counts continue to change as older posts receive views.
+- Annual download changes use the difference between dated readings, starting with the previous December 31 reading when available. Coverage starts on 27 December 2026. A year without two readings has no growth figure.

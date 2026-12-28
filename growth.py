@@ -127,7 +127,13 @@ def release_chart(path, activity):
 
 
 def build(folder, stats, today=None):
-    history = record(folder, stats, today or date.today())
+    from annual_chart import charts
+    from stats.yearbook import measured_changes
+
+    today = today or date.today()
+    history = record(folder, stats, today)
+    measured_changes(stats["recap"], history)
+    charts(folder, stats["recap"], today)
     for lang in ("en", "ru", "es", "fr", "zh"):
         target = folder / filename(lang)
         if target.is_symlink():

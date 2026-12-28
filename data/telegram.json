@@ -1,12 +1,52 @@
 {
   "posts": 296,
-  "views": 354364,
-  "subscribers": 3860,
+  "views": 354561,
+  "subscribers": 3870,
   "first": 1,
   "last": 1120,
   "start": "2025-03-20",
   "end": "2026-12-27",
   "without_counter": 2,
   "peak": 601,
-  "peak_views": 4530
+  "peak_views": 4530,
+  "years": {
+    "2025": {
+      "months": [
+        0,
+        0,
+        27,
+        15,
+        1,
+        9,
+        5,
+        15,
+        13,
+        14,
+        9,
+        7
+      ],
+      "views": 87747,
+      "peak_views": 4530,
+      "peak": 601
+    },
+    "2026": {
+      "months": [
+        8,
+        9,
+        22,
+        23,
+        42,
+        19,
+        21,
+        14,
+        15,
+        3,
+        2,
+        3
+      ],
+      "views": 266814,
+      "peak_views": 3590,
+      "peak": 696
+    }
+  }
 }

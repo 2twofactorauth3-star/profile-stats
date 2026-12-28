@@ -48,6 +48,8 @@ def prepare():
     print("Resource pages and views", data["viewed"], data["view_count"])
     print("Telegram", data["telegram"])
     print("Releases", data["activity"])
+    for key, report in data["recap"].items():
+        print("Recap", key, sum(report["releases"]), sum(report["posts"]), sum(report["contributions"]))
     update_text(data, "0" * 40)
     build(DATA, data)
     RESULT.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
@@ -70,7 +72,7 @@ def verify_chart(revision, name):
 
 def publish(revision):
     data = json.loads(RESULT.read_bytes())
-    for name in CHARTS:
+    for name in CHARTS + [f"recap-{key}.png" for key in data["recap"]]:
         verify_chart(revision, name)
     update_text(data, revision, write=True)
 

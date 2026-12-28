@@ -6,7 +6,8 @@ import json
 import re
 import time
 
-from . import identity
+from .calendar_data import calendars
+from .yearbook import recap, timeline
 from .ratings import org_date
 from .telegram import archive, page
 
@@ -31,14 +32,12 @@ def versions(html, russian):
         yield unescape(version[1]).strip(), when
 
 
-def get_history(agent, resources, first):
+def get_history(agent, resources):
     path = DATA / "versions.json"
     previous = json.loads(path.read_bytes()) if path.exists() else {}
     stored = {}
     incomplete = False
     for item in resources:
-        if item["stamp"] < first:
-            continue
         key = item["url"]
         old = previous.get(key)
         if old and item["stamp"] == old["updated"] and old["version"] == item["version"]:
@@ -66,26 +65,18 @@ def save(path, data):
 def activity(stats, agent):
     today = datetime.now(MSK).date()
     start = today - timedelta(days=29)
-    epoch = int(datetime.combine(start, datetime.min.time(), MSK).timestamp())
     sources = [json.loads((DATA / f"{key}.json").read_bytes()) for key in ("ru", "org", "github", "modrinth")]
     rows = [r for source in sources for r in source["releases"]]
     spigot = [r for r in rows if r["source"].startswith("SpigotMC.")]
-    history, partial = get_history(agent, spigot, epoch)
-    events = {}
-    for item in rows:
-        identified = identity(item["name"])
-        versions_found = history.get(item["url"], {}).get("records", [])
-        for version, stamp in [*versions_found, (item["version"], item["stamp"])]:
-            if stamp < epoch:
-                continue
-            key = identified, version.strip().casefold().removeprefix("v")
-            events[key] = min(stamp, events.get(key, stamp))
+    history, partial = get_history(agent, spigot)
+    events = timeline(rows, history, today)
     counts = [0] * 30
-    for stamp in events.values():
-        day = datetime.fromtimestamp(stamp, MSK).date()
+    projects = set()
+    for day, project in events:
         if start <= day <= today:
             counts[(day - start).days] += 1
-    stats["activity"] = dict(start=start.isoformat(), days=counts, projects=len({k[0] for k in events}),
+            projects.add(project)
+    stats["activity"] = dict(start=start.isoformat(), days=counts, projects=len(projects),
                              partial=partial or bool(stats["stale"]))
     path = DATA / "telegram.json"
     try:
@@ -96,3 +87,6 @@ def activity(stats, agent):
         channel = json.loads(path.read_bytes())
         channel["cached"] = True
     stats["telegram"] = channel
+    calendar, cached = calendars(today, agent)
+    stats["recap"] = recap(events, channel, calendar, today)
+    stats["recap_cached"] = cached or channel.get("cached", False) or stats["activity"]["partial"]
