@@ -1,5 +1,5 @@
 {
-  "downloads": 906,
+  "downloads": 912,
   "projects": [
     "Expansion-bungee",
     "ToolRiseVPN Client",
@@ -196,6 +196,13 @@
       "version": "1.4",
       "url": "https://github.com/2twofactorauth3-star/ToolVisuals/releases/tag/1.4",
       "stamp": 1793444589,
+      "source": "GitHub"
+    },
+    {
+      "name": "WinRustPlus",
+      "version": "v1.0.0",
+      "url": "https://github.com/2twofactorauth3-star/WinRustPlus/releases/tag/v1.0.0",
+      "stamp": 1798457079,
       "source": "GitHub"
     },
     {
