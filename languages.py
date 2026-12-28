@@ -44,7 +44,7 @@ labels("leader", "Most releases|Больше всего релизов|أكثر 
 labels("volume", "Downloads|Скачивания|التنزيلات|Descargas|下载量|Téléchargements")
 labels("recent", "Releases · 30 days|Релизы · 30 дней|الإصدارات · 30 يومًا|Versiones · 30 días|近 30 天发布|Versions · 30 jours")
 labels("rating", "Plugin rating|Рейтинг плагинов|تقييم الإضافات|Valoración de plugins|插件评分|Note des plugins")
-labels("audience", "Estimated views|Просмотры · оценка|المشاهدات التقديرية|Vistas estimadas|累计浏览量|Vues estimées")
+labels("audience", "Estimated views|Просмотры · оценка|المشاهدات التقديرية|Vistas estimadas|预估浏览量|Vues estimées")
 labels("counters", "Public counters|Счётчики площадок|عدادات المنصات|Contadores públicos|平台数据|Compteurs publics")
 labels("modeled", "From downloads|По скачиваниям|حسب التنزيلات|Por descargas|按下载量|Selon les téléchargements")
 labels("readership", "Views by post month|Просмотры постов|المشاهدات حسب شهر النشر|Vistas por mes de publicación|按发帖月份统计浏览量|Vues par mois de publication")

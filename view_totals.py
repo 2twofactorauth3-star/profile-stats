@@ -64,12 +64,12 @@ def view_description(data, lang):
     measured, estimated = view_counts(data)
     changes = data.get("view_changes", {})
 
-    def format_part(group, prefix):
-        return ", ".join(f"{key} {prefix}{number(n, lang)} {delta_text(changes.get(key), lang)}"
+    def format_part(group):
+        return ", ".join(f"{key} {number(n, lang)} {delta_text(changes.get(key), lang)}"
                          for key, n in group.items())
 
     total = number(total_views(data), lang)
     delta = delta_text(sum(changes.values()) if changes else None, lang)
-    return (f'{word(lang, "audience")} ≈{total} {delta} · '
-            f'{word(lang, "counters")} · {format_part(measured, "")} · '
-            f'{word(lang, "modeled")} · {format_part(estimated, "≈")}')
+    return (f'{word(lang, "audience")} {total} {delta} · '
+            f'{word(lang, "counters")} · {format_part(measured)} · '
+            f'{word(lang, "modeled")} · {format_part(estimated)}')

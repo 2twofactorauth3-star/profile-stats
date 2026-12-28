@@ -4,9 +4,9 @@ from cards import Card, PINK, GREEN, GOLD, BLUE, grid
 from languages import number, word
 
 
-def monthly(row, key, lang, name, title, note, color, icon, prefix=""):
+def monthly(row, key, lang, name, title, note, color, icon):
     series = row[name]
-    total = prefix + number(sum(series), lang) if series else "—"
+    total = number(sum(series), lang) if series else "—"
     card = Card(word(lang, title), total, note, color, icon)
     if not series:
         return card
@@ -32,7 +32,7 @@ def annual_chart(path, key, row, lang):
     contributions = monthly(row, key, lang, "contributions", "contributions", days, BLUE, "code")
     count = sum(row["posts"])
     average = note("avg", round(row["views"] / count)) if count else ""
-    views = monthly(row, key, lang, "readership", "readership", average, GREEN, "views", "≈")
+    views = monthly(row, key, lang, "readership", "readership", average, GREEN, "views")
     months = row["posts"]
     when = months.index(max(months))
     first = 2025 if key == "all" else int(key)

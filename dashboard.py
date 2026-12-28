@@ -74,7 +74,7 @@ def recent(data, lang):
 
 def audience(data, lang):
     tg = data["telegram"]
-    count = "≈" + number(total_views(data), lang)
+    count = number(total_views(data), lang)
     changes = data.get("view_changes", {})
     note = delta_text(sum(changes.values()), lang) if changes else ""
     if note:
@@ -93,7 +93,7 @@ def audience(data, lang):
         x = 45 if direct else 518
         y = 282 + 48 * (i if direct else i - len(measured))
         card.text(x, y, name, 23, color, limit=182)
-        label = ("" if direct else "≈") + number(value, lang).replace("\u202f", " ")
+        label = number(value, lang).replace("\u202f", " ")
         change = changes.get(name)
         delta = delta_text(change, lang).replace("\u202f", " ")
         size = 24

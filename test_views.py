@@ -1,7 +1,11 @@
 from unittest import TestCase
+from unittest.mock import patch
 
+from annual_chart import annual_chart
+from cards import Card
 from dashboard import audience
 from languages import LANGS, number
+from test_profile import snapshot
 from view_totals import total_views, view_counts, view_description
 
 
@@ -30,5 +34,19 @@ class ViewTests(TestCase):
         for lang in LANGS:
             text = view_description(self.data, lang)
             self.assertNotIn("%", text)
-            self.assertIn("≈" + number(877512, lang), text)
+            self.assertNotIn("\u2248", text)
+            self.assertIn(number(877512, lang), text)
             self.assertEqual(audience(self.data, lang).image.size, (1000, 420))
+
+    def test_view_labels_on_overview_and_recap(self):
+        draw = Card.text
+        row = snapshot()["recap"]["all"]
+
+        def checked(card, x, y, label, *args, **kwargs):
+            self.assertNotIn("\u2248", str(label))
+            return draw(card, x, y, label, *args, **kwargs)
+
+        with patch.object(Card, "text", checked), patch("annual_chart.grid"):
+            for lang in LANGS:
+                audience(self.data, lang)
+                annual_chart(None, "all", row, lang)
