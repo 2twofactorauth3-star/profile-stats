@@ -27,7 +27,8 @@ def metric_block(data, lang, base=""):
     alt = f'{word(lang, "volume")} {total}+ · {word(lang, "audience")} ≈{views} · ★ {rating(data, lang)}'
     links = [f'<a href="{url}">{name}</a>' for name, url in SOURCES.items()]
     links.append(f'<a href="https://t.me/hplugin/{tg["peak"]}">{word(lang, "top")}</a>')
-    counter = "https://komarev.com/ghpvc/?username=hPlugin"
+    # The counter is keyed by its original identifier, independent of the GitHub account URL.
+    counter = "https://komarev.com/ghpvc/?username=2twofactorauth3-star"
     counter += f'&amp;label={quote_plus(word(lang, "profile"))}&amp;color=885100&amp;style=flat-square'
     return (f'<img src="{base}/overview-{lang}.png" width="100%" alt="{alt}" />\n'
             f'<p align="center"><sub>{" · ".join(links)}</sub>　'
