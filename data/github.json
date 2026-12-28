@@ -1,5 +1,5 @@
 {
-  "downloads": 970,
+  "downloads": 987,
   "projects": [
     "Expansion-bungee",
     "ToolRiseVPN Client",
@@ -238,6 +238,13 @@
       "version": "v0.9.1",
       "url": "https://github.com/hPlugin/WinRustPlus/releases/tag/v0.9.1",
       "stamp": 1798405370,
+      "source": "GitHub"
+    },
+    {
+      "name": "WorldGuardFork",
+      "version": "7.0.17-v2.3.3",
+      "url": "https://github.com/hPlugin/WorldGuard-fork-hplugin/releases/tag/7.0.17-v2.3.3",
+      "stamp": 1798481956,
       "source": "GitHub"
     },
     {
