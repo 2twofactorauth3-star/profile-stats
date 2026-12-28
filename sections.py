@@ -5,6 +5,7 @@ from urllib.parse import quote, quote_plus, urlsplit
 
 from languages import number, display_date, word
 from dashboard import rating
+from download_counts import ranking, breakdown
 from recap import yearbook
 from view_totals import view_description
 
@@ -25,8 +26,8 @@ def metric_block(data, lang, base=""):
     total = number(sum(data["downloads"].values()), lang)
     tg = data["telegram"]
     views = view_description(data, lang)
-    alt = f'{word(lang, "volume")} {total}+ · {views} · ★ {rating(data, lang)}'
-    links = [f'<a href="{url}">{name}</a>' for name, url in SOURCES.items()]
+    alt = f'{word(lang, "volume")} {total}+ · {breakdown(data, lang)} · {views} · ★ {rating(data, lang)}'
+    links = [f'<a href="{SOURCES[name]}">{name}</a>' for _, name, _, _ in ranking(data)]
     links.append(f'<a href="https://t.me/hplugin/{tg["peak"]}">{word(lang, "top")}</a>')
     # The counter is keyed by its original identifier, independent of the GitHub account URL.
     counter = "https://komarev.com/ghpvc/?username=2twofactorauth3-star"

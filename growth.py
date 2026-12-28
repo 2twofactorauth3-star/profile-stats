@@ -3,11 +3,9 @@ import csv
 
 from annual_chart import annual_chart
 from dashboard import dashboard
+from download_counts import KEYS, compare
 from languages import LANGS
 from stats.yearbook import measured_changes
-
-
-KEYS = ("modrinth", "ru", "org", "github")
 
 
 def record(folder, stats, today):
@@ -42,6 +40,7 @@ def names(stats):
 
 def build(folder, stats, today=None):
     history = record(folder, stats, today or date.today())
+    compare(stats, history, today)
     measured_changes(stats["recap"], history)
     for lang in LANGS:
         dashboard(folder / f"overview-{lang}.png", stats, history, lang)

@@ -95,21 +95,24 @@ class Card:
         else:
             line(*star(0, 0, 20))
 
-    def plot(self, series, ticks, positions=None):
+    def plot(self, series, ticks, positions=None, bottom=337):
         low, high = min(series), max(series)
         if positions is None:
             positions = [i / max(1, len(series) - 1) for i in range(len(series))]
-        points = [(52 + round(896 * x), 337 if high == 0 else 274 if low == high else 337 - round(131 * (v-low)/(high-low)))
-                  for x, v in zip(positions, series)]
+        height = bottom - 206
+        points = []
+        for x, value in zip(positions, series):
+            fraction = (value - low) / (high - low) if high > low else (0.5 if high else 0)
+            points.append((52 + round(896 * x), bottom - round(height * fraction)))
         path = curve(points)
         if len(points) > 1:
             layer = Image.new("RGBA", self.image.size)
             pen = ImageDraw.Draw(layer)
             rgb = ImageColor.getrgb(self.color)
             for x, y in path:
-                pen.line((x, y, x, 352), (*rgb, 255))
+                pen.line((x, y, x, bottom + 15), (*rgb, 255))
             alpha = Image.new("L", (1, HEIGHT))
-            alpha.putdata([round(79 * min(1, max(0, (352 - y) / 150)) ** 1.4) for y in range(HEIGHT)])
+            alpha.putdata([round(79 * min(1, max(0, (bottom + 15 - y) / (height + 19))) ** 1.4) for y in range(HEIGHT)])
             self.image.paste(layer, (0, 0), Image.composite(alpha.resize(self.image.size),
                              Image.new("L", self.image.size), layer.getchannel("A")))
             self.pen.line(path, self.color, 5, joint="curve")

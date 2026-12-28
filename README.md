@@ -9,6 +9,7 @@ GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (0
 ## How the numbers work
 
 - Downloads combine public counts from Modrinth, SpigotMC.ru, SpigotMC.org and files attached to public GitHub releases. Some paid resources hide their counts, so the total is a lower bound.
+- Sources are ranked by total downloads. Parentheses show changes since the previous complete daily reading. A dash means no comparable reading is available.
 - The resource count groups matching names across platforms. The weighted average plugin rating is rounded to one decimal place. The four latest public ratings link to the original reviews on both Spigot sites. Written reviews are counted separately.
 - The five most recently updated projects each appear once, with their latest release.
 - Release activity groups matching project and version pairs across public releases, Modrinth versions and Spigot version histories. The chart covers 30 calendar days in Moscow time.

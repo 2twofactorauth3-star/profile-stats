@@ -3,8 +3,9 @@ from decimal import Decimal, ROUND_HALF_UP
 
 from PIL import Image, ImageDraw
 
-from cards import Card, GOLD, PINK, GREEN, BLUE, WHITE, grid, star
+from cards import Card, GOLD, PINK, GREEN, BLUE, WHITE, MUTED, font, grid, star
 from languages import number, word
+from download_counts import ranking, delta_text
 from view_totals import rate_label, total_views, view_counts
 
 
@@ -24,31 +25,38 @@ def distribution(card, parts, y):
 
 
 def downloads(stats, history, lang):
-    end = max(history)
-    dates = sorted(d for d in history if d > end - timedelta(days=30))
+    start = max(history) - timedelta(days=29)
+    dates = sorted(day for day in history if day >= start)
     series = [history[d][-1] for d in dates]
     total = number(sum(stats["downloads"].values()), lang) + "+"
-    change = series[-1] - series[0]
-    note = f'{change:+,}'.replace(",", " ") + f"  ·  {dates[0]:%d.%m} – {end:%d.%m}"
-    card = Card(word(lang, "volume"), total, note if len(dates) > 1 else "", GOLD, "download")
-    parts = [(name, stats["downloads"][key], color) for key, name, color in (
-        ("modrinth", "Modrinth", GREEN), ("ru", "SpigotMC.ru", PINK),
-        ("org", "SpigotMC.org", BLUE), ("github", "GitHub", GOLD))]
-    if len(dates) >= 3:
-        distribution(card, parts, 173)
-        positions = [(day - dates[0]).days / (end - dates[0]).days for day in dates]
-        card.plot(series, [], positions)
-        for i, (name, value, color) in enumerate(parts):
-            x = 45 + 231 * i
-            card.text(x + 106, 365, name, 20, color, "mm", limit=219)
-            card.text(x + 106, 392, number(value, lang), 23, WHITE, "mm", limit=219)
-    else:
-        distribution(card, parts, 202)
-        for i, (name, value, color) in enumerate(parts):
-            x, y = 55 + 468 * (i % 2), 277 + 73 * (i // 2)
-            card.pen.ellipse((x - 8, y - 7, x + 6, y + 7), color)
-            card.text(x + 25, y, name, 25)
-            card.text(x + 415, y, number(value, lang), 27, WHITE, "rm")
+    changes = stats.get("download_changes", {})
+    note = stats.get("change_period", "")
+    if len(changes) == len(stats["downloads"]):
+        note = f'{sum(changes.values()):+d}  ·  {note}'
+    card = Card(word(lang, "volume"), total, note, GOLD, "download")
+    colors = {"modrinth": GREEN, "ru": PINK, "org": BLUE, "github": GOLD}
+    rows = ranking(stats)
+    parts = [(name, count, colors[key]) for key, name, count, _ in rows]
+    chart = len(dates) >= 3
+    distribution(card, parts, 173 if chart else 211)
+    if chart:
+        span = (dates[-1] - dates[0]).days
+        positions = [(day - dates[0]).days / span for day in dates]
+        card.plot(series, [], positions, bottom=292)
+    for i, (key, name, count, change) in enumerate(rows):
+        x = 151 + i * 232
+        y = 332 if chart else 288
+        card.text(x, y, name, 23, colors[key], "mm", limit=218)
+        amount = number(count, lang).replace("\u202f", " ")
+        delta = delta_text(change, lang).replace("\u202f", " ")
+        size = 27 if chart else 29
+        while font("Unbounded-Medium", size).getlength(f"{amount} {delta}") > 218:
+            size -= 1
+        face = font("Unbounded-Medium", size)
+        left = x - face.getlength(f"{amount} {delta}") / 2
+        tint = MUTED if not change else GREEN if change > 0 else PINK
+        card.text(left, y + 42, amount, size, WHITE)
+        card.text(left + face.getlength(amount + " "), y + 42, delta, size, tint)
     return card
 
 
