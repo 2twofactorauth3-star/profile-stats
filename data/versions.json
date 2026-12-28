@@ -1,4 +1,18 @@
 {
+  "https://spigotmc.ru/resources/hantifarmkills-zaschita-statistiki-ubijstv-ot-farma-povtornyx-ubijstv.6163/": {
+    "updated": 1798457367,
+    "version": "v1.2",
+    "records": [
+      [
+        "v1.2",
+        1798457367
+      ],
+      [
+        "v1.0",
+        1792339250
+      ]
+    ]
+  },
   "https://spigotmc.ru/resources/hairdrops-1-21-folia-papi-itemsadder-nexo-mythicmobs-i-mnogo-chego-eschjo-podderzhivaetsja.5262/": {
     "updated": 1797762805,
     "version": "v4.1.1",
@@ -720,16 +734,6 @@
       [
         "v1.0",
         1781187839
-      ]
-    ]
-  },
-  "https://spigotmc.ru/resources/hantifarmkills-zaschita-statistiki-ubijstv-ot-farma-povtornyx-ubijstv.6163/": {
-    "updated": 1792339250,
-    "version": "v1.0",
-    "records": [
-      [
-        "v1.0",
-        1792339250
       ]
     ]
   },

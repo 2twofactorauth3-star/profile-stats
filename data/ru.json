@@ -1,6 +1,7 @@
 {
   "downloads": 3866,
   "projects": [
+    "hAntiFarmKills",
     "hAirdrops",
     "WorldGuardFork",
     "hNear",
@@ -17,7 +18,6 @@
     "hCodes",
     "hChatGame",
     "hPvP",
-    "hAntiFarmKills",
     "hSalary",
     "hMasks",
     "hZevsEvent",
@@ -64,6 +64,16 @@
     "hPayDay"
   ],
   "releases": [
+    {
+      "name": "hAntiFarmKills",
+      "version": "v1.2",
+      "url": "https://spigotmc.ru/resources/hantifarmkills-zaschita-statistiki-ubijstv-ot-farma-povtornyx-ubijstv.6163/",
+      "stamp": 1798457367,
+      "source": "SpigotMC.ru",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
     {
       "name": "hAirdrops",
       "version": "v4.1.1",
@@ -219,16 +229,6 @@
       "version": "v1.3",
       "url": "https://spigotmc.ru/resources/hpvp-1-16-x-26-x-papi-wg-we-essentialsx-antirelog-hclans-i-mnogo-chego-eschjo-podderzhivaetsja.5633/",
       "stamp": 1792344245,
-      "source": "SpigotMC.ru",
-      "ratings": 0,
-      "score": 0.0,
-      "plugin": true
-    },
-    {
-      "name": "hAntiFarmKills",
-      "version": "v1.0",
-      "url": "https://spigotmc.ru/resources/hantifarmkills-zaschita-statistiki-ubijstv-ot-farma-povtornyx-ubijstv.6163/",
-      "stamp": 1792339250,
       "source": "SpigotMC.ru",
       "ratings": 0,
       "score": 0.0,
