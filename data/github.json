@@ -1,5 +1,5 @@
 {
-  "downloads": 916,
+  "downloads": 925,
   "projects": [
     "Expansion-bungee",
     "ToolRiseVPN Client",
@@ -196,6 +196,20 @@
       "version": "1.4",
       "url": "https://github.com/hPlugin/ToolVisuals/releases/tag/1.4",
       "stamp": 1793444589,
+      "source": "GitHub"
+    },
+    {
+      "name": "WinRustPlus",
+      "version": "v1.2.0",
+      "url": "https://github.com/hPlugin/WinRustPlus/releases/tag/v1.2.0",
+      "stamp": 1798463874,
+      "source": "GitHub"
+    },
+    {
+      "name": "WinRustPlus",
+      "version": "v1.1.0",
+      "url": "https://github.com/hPlugin/WinRustPlus/releases/tag/v1.1.0",
+      "stamp": 1798460512,
       "source": "GitHub"
     },
     {
