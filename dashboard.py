@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw
 
 from cards import Card, GOLD, PINK, GREEN, BLUE, WHITE, grid, star
 from languages import number, word
+from view_totals import RATE_PERCENT, total_views, view_counts
 
 
 def rating(data, lang):
@@ -65,19 +66,26 @@ def recent(data, lang):
 
 def audience(data, lang):
     tg = data["telegram"]
-    count = "≈" + number(tg["views"] + data["view_count"], lang)
+    count = "≈" + number(total_views(data), lang)
     note = f'{word(lang, "followers")}  ·  {number(tg["subscribers"], lang)}'
     card = Card(word(lang, "audience"), count, note, BLUE, "views")
-    parts = [("Telegram", tg["views"], BLUE), ("SpigotMC.ru", data["view_count"], GREEN)]
-    distribution(card, parts, 202)
+    measured, estimates = view_counts(data)
+    parts = [(name, value, color) for (name, value), color in
+             zip([*measured.items(), *estimates.items()], [BLUE, GREEN, GOLD, PINK, "#bc9afa"], strict=True)]
+    distribution(card, parts, 183)
+    card.text(44, 236, word(lang, "counters"), 23, limit=420)
+    card.text(520, 236, f'{word(lang, "modeled")} · {RATE_PERCENT}%', 23, limit=433)
+    card.pen.line((495, 225, 495, 385), "#213246", 2)
     for i, (name, value, color) in enumerate(parts):
-        y = 277 + 72 * i
-        card.pen.ellipse((47, y - 7, 61, y + 7), color)
-        card.text(80, y, name, 28, WHITE)
-        label = "posts" if i == 0 else "pages"
-        quantity = tg["posts"] if i == 0 else data["viewed"]
-        card.text(370, y, f'{word(lang, label)} · {quantity}', 24, limit=340)
-        card.text(950, y, number(value, lang), 30, WHITE, "rm")
+        direct = i < len(measured)
+        x = 52 if direct else 528
+        y = 282 + 48 * (i if direct else i - len(measured))
+        card.pen.ellipse((x - 7, y - 7, x + 7, y + 7), color)
+        card.text(x + 21, y, name, 25, WHITE, limit=230)
+        label = ("" if direct else "≈") + number(value, lang)
+        card.text(x + 423, y, label, 26, WHITE, "rm", limit=170)
+    stats = f'{word(lang, "posts")} {tg["posts"]} · {word(lang, "pages")} {data["viewed"]}'
+    card.text(45, 378, stats, 20, limit=430)
     return card
 
 

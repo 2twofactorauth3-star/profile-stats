@@ -6,6 +6,7 @@ from urllib.parse import quote, quote_plus, urlsplit
 from languages import number, display_date, word
 from dashboard import rating
 from recap import yearbook
+from view_totals import view_description
 
 
 RAW = "https://raw.githubusercontent.com/hPlugin/profile-stats"
@@ -23,8 +24,8 @@ HOSTS = {urlsplit(link).hostname for link in SOURCES.values()}
 def metric_block(data, lang, base=""):
     total = number(sum(data["downloads"].values()), lang)
     tg = data["telegram"]
-    views = number(tg["views"] + data.get("view_count", 0), lang)
-    alt = f'{word(lang, "volume")} {total}+ · {word(lang, "audience")} ≈{views} · ★ {rating(data, lang)}'
+    views = view_description(data, lang)
+    alt = f'{word(lang, "volume")} {total}+ · {views} · ★ {rating(data, lang)}'
     links = [f'<a href="{url}">{name}</a>' for name, url in SOURCES.items()]
     links.append(f'<a href="https://t.me/hplugin/{tg["peak"]}">{word(lang, "top")}</a>')
     # The counter is keyed by its original identifier, independent of the GitHub account URL.
