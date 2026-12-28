@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 from cards import Card, GOLD, PINK, GREEN, BLUE, WHITE, MUTED, font, grid, star
 from languages import number, word
 from download_counts import ranking, delta_text
-from view_totals import rate_label, total_views, view_counts
+from view_totals import total_views, view_counts
 
 
 def rating(data, lang):
@@ -75,25 +75,36 @@ def recent(data, lang):
 def audience(data, lang):
     tg = data["telegram"]
     count = "≈" + number(total_views(data), lang)
-    note = f'{word(lang, "followers")}  ·  {number(tg["subscribers"], lang)}'
+    changes = data.get("view_changes", {})
+    note = delta_text(sum(changes.values()), lang) if changes else ""
+    if note:
+        note += "  ·  " + data["view_period"]
     card = Card(word(lang, "audience"), count, note, BLUE, "views")
     measured, estimates = view_counts(data)
-    parts = [(name, value, color) for (name, value), color in
-             zip([*measured.items(), *estimates.items()], [BLUE, GREEN, GOLD, PINK, "#bc9afa"], strict=True)]
+    colors = {"Telegram": "#bc9afa", "SpigotMC.ru": PINK, "Modrinth": GREEN,
+              "SpigotMC.org": BLUE, "GitHub": GOLD}
+    parts = [(name, value, colors[name]) for name, value in {**measured, **estimates}.items()]
     distribution(card, parts, 183)
     card.text(44, 236, word(lang, "counters"), 23, limit=420)
-    card.text(520, 236, f'{word(lang, "modeled")} · {rate_label(lang)}', 23, limit=433)
-    card.pen.line((495, 225, 495, 385), "#213246", 2)
+    card.text(520, 236, word(lang, "modeled"), 23, limit=433)
+    card.pen.line((492, 225, 492, 385), "#213246", 2)
     for i, (name, value, color) in enumerate(parts):
         direct = i < len(measured)
-        x = 52 if direct else 528
+        x = 45 if direct else 518
         y = 282 + 48 * (i if direct else i - len(measured))
-        card.pen.ellipse((x - 7, y - 7, x + 7, y + 7), color)
-        card.text(x + 21, y, name, 25, WHITE, limit=230)
-        label = ("" if direct else "≈") + number(value, lang)
-        card.text(x + 423, y, label, 26, WHITE, "rm", limit=170)
-    stats = f'{word(lang, "posts")} {tg["posts"]} · {word(lang, "pages")} {data["viewed"]}'
-    card.text(45, 378, stats, 20, limit=430)
+        card.text(x, y, name, 23, color, limit=182)
+        label = ("" if direct else "≈") + number(value, lang).replace("\u202f", " ")
+        change = changes.get(name)
+        delta = delta_text(change, lang).replace("\u202f", " ")
+        size = 24
+        while font("Unbounded-Medium", size).getlength(f"{label} {delta}") > 240:
+            size -= 1
+        tint = MUTED if not change else GREEN if change > 0 else PINK
+        left = x + 435 - font("Unbounded-Medium", size).getlength(delta)
+        card.text(left - 8, y, label, size, WHITE, "rm")
+        card.text(left, y, delta, size, tint)
+    stats = f'{word(lang, "followers")} · {number(tg["subscribers"], lang)}'
+    card.text(45, 378, stats, 23, limit=430)
     return card
 
 

@@ -6,6 +6,7 @@ from dashboard import dashboard
 from download_counts import KEYS, compare
 from languages import LANGS
 from stats.yearbook import measured_changes
+from view_totals import record_views
 
 
 def record(folder, stats, today):
@@ -39,7 +40,9 @@ def names(stats):
 
 
 def build(folder, stats, today=None):
-    history = record(folder, stats, today or date.today())
+    today = today or date.today()
+    history = record(folder, stats, today)
+    record_views(folder, stats, today)
     compare(stats, history, today)
     measured_changes(stats["recap"], history)
     for lang in LANGS:
