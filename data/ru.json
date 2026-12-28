@@ -1,9 +1,10 @@
 {
   "downloads": 3869,
   "projects": [
+    "hPillars",
+    "WorldGuardFork",
     "hAntiFarmKills",
     "hAirdrops",
-    "WorldGuardFork",
     "hNear",
     "hTops",
     "hClansPvPAddon",
@@ -65,6 +66,26 @@
   ],
   "releases": [
     {
+      "name": "hPillars",
+      "version": "v1.0",
+      "url": "https://spigotmc.ru/resources/hpillars-gibkij-i-kastomiziruemyj-plagin-na-ivent-stolby.6350/",
+      "stamp": 1798484509,
+      "source": "SpigotMC.ru",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "WorldGuardFork",
+      "version": "v2.3.3",
+      "url": "https://spigotmc.ru/resources/worldguardfork-paper-folia-rekomenduetsja-na-kazhdyj-sovremennyj-server.6101/",
+      "stamp": 1798482854,
+      "source": "SpigotMC.ru",
+      "ratings": 10,
+      "score": 4.9,
+      "plugin": true
+    },
+    {
       "name": "hAntiFarmKills",
       "version": "v1.2",
       "url": "https://spigotmc.ru/resources/hantifarmkills-zaschita-statistiki-ubijstv-ot-farma-povtornyx-ubijstv.6163/",
@@ -82,16 +103,6 @@
       "source": "SpigotMC.ru",
       "ratings": 13,
       "score": 5.0,
-      "plugin": true
-    },
-    {
-      "name": "WorldGuardFork",
-      "version": "7.0.17-v2.2",
-      "url": "https://spigotmc.ru/resources/worldguardfork-paper-folia-rekomenduetsja-na-kazhdyj-sovremennyj-server.6101/",
-      "stamp": 1797718032,
-      "source": "SpigotMC.ru",
-      "ratings": 10,
-      "score": 4.9,
       "plugin": true
     },
     {
