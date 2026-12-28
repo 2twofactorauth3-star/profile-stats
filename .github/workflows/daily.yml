@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == '2twofactorauth3-star/profile-stats' && github.ref == 'refs/heads/main'
+    if: github.repository == 'hPlugin/profile-stats' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -27,7 +27,7 @@ jobs:
         run: |
           /usr/bin/python3 -m venv .venv
           .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements.txt
-          git clone --depth=1 --branch=main https://github.com/2twofactorauth3-star/2twofactorauth3-star.git profile
+          git clone --depth=1 --branch=main https://github.com/hPlugin/hPlugin.git profile
           .venv/bin/python -m unittest -v
       - name: Read sources and draw charts
         env:
@@ -64,4 +64,4 @@ jobs:
           unset PROFILE_KEY
           echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/github_hosts"
           export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/github_hosts"
-          git push git@github.com:2twofactorauth3-star/2twofactorauth3-star.git HEAD:main
+          git push git@github.com:hPlugin/hPlugin.git HEAD:main

@@ -12,7 +12,7 @@ from stats.activity import activity
 from languages import FILES
 
 
-AGENT = "He3HaukaX-Profile/1.0 (https://github.com/2twofactorauth3-star/profile-stats)"
+AGENT = "He3HaukaX-Profile/1.0 (https://github.com/hPlugin/profile-stats)"
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 PROFILE = ROOT / "profile"

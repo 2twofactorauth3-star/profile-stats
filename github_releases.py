@@ -4,7 +4,7 @@ from urllib.request import Request, urlopen
 
 
 API = "https://api.github.com"
-OWNER = "2twofactorauth3-star"
+OWNER = "hPlugin"
 
 
 def pages(path, agent):
