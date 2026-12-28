@@ -1,6 +1,7 @@
 {
-  "downloads": 6459,
+  "downloads": 6462,
   "projects": [
+    "hAntiFarmKills",
     "hAirdrops",
     "WorldGuardFork",
     "hNear",
@@ -37,6 +38,16 @@
     "hAutoMessages"
   ],
   "releases": [
+    {
+      "name": "hAntiFarmKills",
+      "version": "v1.2",
+      "url": "https://www.spigotmc.org/resources/hantifarmkills-protects-kill-stats-from-farming-repeat-kills.142106/",
+      "stamp": 1798458123,
+      "source": "SpigotMC.org",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
     {
       "name": "hAirdrops",
       "version": "v4.1.1",
