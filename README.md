@@ -12,7 +12,7 @@ GitHub Actions refreshes all six profile languages daily at 12:00 Moscow time (0
 - The resource count groups matching names across platforms. The weighted average plugin rating is rounded to one decimal place. The four latest public ratings link to the original reviews on both Spigot sites. Written reviews are counted separately.
 - The five most recently updated projects each appear once, with their latest release.
 - Release activity groups matching project and version pairs across public releases, Modrinth versions and Spigot version histories. The chart covers 30 calendar days in Moscow time.
-- Estimated views add public SpigotMC.ru and Telegram counters to estimates for Modrinth, SpigotMC.org and GitHub release assets. Each estimate divides downloads by an assumed 3.5% conversion rate and rounds to the nearest view. If Modrinth is offline, its last observed download total feeds this estimate. Telegram rounds large numbers. Repeat views can count and the GitHub profile badge stays separate.
+- Estimated views add public SpigotMC.ru and Telegram counters to estimates for Modrinth, SpigotMC.org and GitHub release assets. Each estimate divides downloads by an assumed 2.5% conversion rate and rounds to the nearest view. If Modrinth is offline, its last observed download total feeds this estimate. Telegram rounds large numbers. Repeat views can count and the GitHub profile badge stays separate.
 - Review cards show the original authors’ words, including line breaks. Long reviews expand in place.
 - A missing source keeps its last known count. Modrinth falls back to 4,500. Only complete readings enter the 30-day chart.
 
