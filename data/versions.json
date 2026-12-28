@@ -1837,6 +1837,44 @@
       ]
     ]
   },
+  "https://www.spigotmc.org/resources/worldguardfork-paper-folia-recommended-for-every-modern-server.139462/": {
+    "updated": 1798482897,
+    "version": "v2.3.3",
+    "records": [
+      [
+        "v2.3.3",
+        1798482897
+      ],
+      [
+        "7.0.17-v2.2",
+        1797718080
+      ],
+      [
+        "7.0.17-v2.1",
+        1794653460
+      ],
+      [
+        "7.0.17-v2.0",
+        1793268540
+      ],
+      [
+        "7.0.17-v1.9",
+        1793009760
+      ],
+      [
+        "7.0.17-v1.8",
+        1792693080
+      ],
+      [
+        "7.0.17-v1.7",
+        1792240080
+      ],
+      [
+        "7.0.17-v1.6",
+        1798482897
+      ]
+    ]
+  },
   "https://www.spigotmc.org/resources/hantifarmkills-protects-kill-stats-from-farming-repeat-kills.142106/": {
     "updated": 1798458123,
     "version": "v1.2",
@@ -2026,40 +2064,6 @@
       [
         "v1.7",
         1775645760
-      ]
-    ]
-  },
-  "https://www.spigotmc.org/resources/worldguardfork-paper-folia-recommended-for-every-modern-server.139462/": {
-    "updated": 1797718080,
-    "version": "7.0.17-v2.2",
-    "records": [
-      [
-        "7.0.17-v2.2",
-        1797718080
-      ],
-      [
-        "7.0.17-v2.1",
-        1794653460
-      ],
-      [
-        "7.0.17-v2.0",
-        1793268540
-      ],
-      [
-        "7.0.17-v1.9",
-        1793009760
-      ],
-      [
-        "7.0.17-v1.8",
-        1792693080
-      ],
-      [
-        "7.0.17-v1.7",
-        1792240080
-      ],
-      [
-        "7.0.17-v1.6",
-        1791464220
       ]
     ]
   },

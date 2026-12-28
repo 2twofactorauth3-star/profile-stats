@@ -1,9 +1,9 @@
 {
-  "downloads": 6467,
+  "downloads": 6469,
   "projects": [
+    "WorldGuardFork",
     "hAntiFarmKills",
     "hAirdrops",
-    "WorldGuardFork",
     "hNear",
     "hTops",
     "hClansPvPAddon",
@@ -39,6 +39,16 @@
   ],
   "releases": [
     {
+      "name": "WorldGuardFork",
+      "version": "v2.3.3",
+      "url": "https://www.spigotmc.org/resources/worldguardfork-paper-folia-recommended-for-every-modern-server.139462/",
+      "stamp": 1798482897,
+      "source": "SpigotMC.org",
+      "ratings": 1,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
       "name": "hAntiFarmKills",
       "version": "v1.2",
       "url": "https://www.spigotmc.org/resources/hantifarmkills-protects-kill-stats-from-farming-repeat-kills.142106/",
@@ -55,16 +65,6 @@
       "stamp": 1797762780,
       "source": "SpigotMC.org",
       "ratings": 17,
-      "score": 5.0,
-      "plugin": true
-    },
-    {
-      "name": "WorldGuardFork",
-      "version": "7.0.17-v2.2",
-      "url": "https://www.spigotmc.org/resources/worldguardfork-paper-folia-recommended-for-every-modern-server.139462/",
-      "stamp": 1797718080,
-      "source": "SpigotMC.org",
-      "ratings": 1,
       "score": 5.0,
       "plugin": true
     },

@@ -5,7 +5,7 @@
     "text": "Cool fork!\nI hope the plugin will be updated and won't carry over bugs from WG\nPlease add the ability to output messages to different text windows, for example by default it's text in chat,\n\"key: actionbar! &ftext\" text in the actionbar,\n\"key: title! &ftitle text\\n&fsubtitle text\"\nAlso, a configurable delay for the deny-message to prevent spam when trying to break someone else's block and the like\nThanks!",
     "author": "AllFiRE0",
     "stars": 5,
-    "stamp": 1793271180,
+    "stamp": 1798482897,
     "source": "SpigotMC.org"
   },
   {
