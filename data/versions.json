@@ -1,4 +1,86 @@
 {
+  "https://spigotmc.ru/resources/hantirelog-optimizirovannyj-gibkij-i-kastomiziruemyj-plagin-na-pvp-rezhim.5799/": {
+    "updated": 1798528384,
+    "version": "v1.4",
+    "records": [
+      [
+        "v1.4",
+        1798528384
+      ],
+      [
+        "v1.3",
+        1791044284
+      ],
+      [
+        "v1.2",
+        1785500415
+      ],
+      [
+        "v1.1",
+        1785430873
+      ],
+      [
+        "v1.0",
+        1784556765
+      ]
+    ]
+  },
+  "https://spigotmc.ru/resources/hpvpffaaddon-dopolnenie-k-plaginu-hpvp-na-ffa-areny.6352/": {
+    "updated": 1798526653,
+    "version": "v1.0",
+    "records": [
+      [
+        "v1.0",
+        1798526653
+      ]
+    ]
+  },
+  "https://spigotmc.ru/resources/hseller-plagin-na-mnogofunkcionalnogo-skupschika.5623/": {
+    "updated": 1798526442,
+    "version": "v2.2",
+    "records": [
+      [
+        "v2.2",
+        1798526442
+      ],
+      [
+        "v1.8",
+        1794654570
+      ],
+      [
+        "v1.7",
+        1784921081
+      ],
+      [
+        "v1.6",
+        1784057863
+      ],
+      [
+        "v1.5",
+        1783782585
+      ],
+      [
+        "v1.4",
+        1783582982
+      ],
+      [
+        "v1.3",
+        1782211556
+      ],
+      [
+        "v1.2",
+        1781626199
+      ],
+      [
+        "v1.1",
+        1781108517
+      ],
+      [
+        "v1.0",
+        1780834931
+      ]
+    ]
+  },
   "https://spigotmc.ru/resources/hpillars-gibkij-i-kastomiziruemyj-plagin-na-ivent-stolby.6350/": {
     "updated": 1798484509,
     "version": "v1.0",
@@ -615,48 +697,6 @@
       ]
     ]
   },
-  "https://spigotmc.ru/resources/hseller-1-21-x-26-x-papi-xskull-vault-hcustomenchantments-i-mnogo-chego-eschjo-podderzhivaetsja.5623/": {
-    "updated": 1794654570,
-    "version": "v1.8",
-    "records": [
-      [
-        "v1.8",
-        1794654570
-      ],
-      [
-        "v1.7",
-        1784921081
-      ],
-      [
-        "v1.6",
-        1784057863
-      ],
-      [
-        "v1.5",
-        1783782585
-      ],
-      [
-        "v1.4",
-        1783582982
-      ],
-      [
-        "v1.3",
-        1782211556
-      ],
-      [
-        "v1.2",
-        1781626199
-      ],
-      [
-        "v1.1",
-        1781108517
-      ],
-      [
-        "v1.0",
-        1780834931
-      ]
-    ]
-  },
   "https://spigotmc.ru/resources/expansion-bungee-s-podderzhkoj-folia-canvas.6206/": {
     "updated": 1793226114,
     "version": "2.3-v1.0",
@@ -920,28 +960,6 @@
       [
         "v1.0",
         1788006334
-      ]
-    ]
-  },
-  "https://spigotmc.ru/resources/hantirelog-1-21-26-x-papi-worldguard-viaversion-essentials-i-mnogo-chego-eschjo-podderzhivaetsja.5799/": {
-    "updated": 1791044284,
-    "version": "v1.3",
-    "records": [
-      [
-        "v1.3",
-        1791044284
-      ],
-      [
-        "v1.2",
-        1785500415
-      ],
-      [
-        "v1.1",
-        1785430873
-      ],
-      [
-        "v1.0",
-        1784556765
       ]
     ]
   },

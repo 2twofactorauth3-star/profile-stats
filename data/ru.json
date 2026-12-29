@@ -1,6 +1,9 @@
 {
-  "downloads": 3869,
+  "downloads": 3872,
   "projects": [
+    "hAntiRelog",
+    "hPvPFFAAddon",
+    "hSeller",
     "hPillars",
     "WorldGuardFork",
     "hAntiFarmKills",
@@ -13,7 +16,6 @@
     "hClans",
     "hAntiLagMachines",
     "EcoLobbyFolia",
-    "hSeller",
     "Expansion-bungee",
     "hZamokEvent",
     "hCodes",
@@ -25,7 +27,6 @@
     "hHideStream",
     "hResourcepackUtils",
     "hChat",
-    "hAntiRelog",
     "hSocialBotsRewards",
     "Картинки донатов и рангов",
     "hLuckyBlock",
@@ -65,6 +66,36 @@
     "hPayDay"
   ],
   "releases": [
+    {
+      "name": "hAntiRelog",
+      "version": "v1.4",
+      "url": "https://spigotmc.ru/resources/hantirelog-optimizirovannyj-gibkij-i-kastomiziruemyj-plagin-na-pvp-rezhim.5799/",
+      "stamp": 1798528384,
+      "source": "SpigotMC.ru",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hPvPFFAAddon",
+      "version": "v1.0",
+      "url": "https://spigotmc.ru/resources/hpvpffaaddon-dopolnenie-k-plaginu-hpvp-na-ffa-areny.6352/",
+      "stamp": 1798526653,
+      "source": "SpigotMC.ru",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
+    {
+      "name": "hSeller",
+      "version": "v2.2",
+      "url": "https://spigotmc.ru/resources/hseller-plagin-na-mnogofunkcionalnogo-skupschika.5623/",
+      "stamp": 1798526442,
+      "source": "SpigotMC.ru",
+      "ratings": 0,
+      "score": 0.0,
+      "plugin": true
+    },
     {
       "name": "hPillars",
       "version": "v1.0",
@@ -186,16 +217,6 @@
       "plugin": true
     },
     {
-      "name": "hSeller",
-      "version": "v1.8",
-      "url": "https://spigotmc.ru/resources/hseller-1-21-x-26-x-papi-xskull-vault-hcustomenchantments-i-mnogo-chego-eschjo-podderzhivaetsja.5623/",
-      "stamp": 1794654570,
-      "source": "SpigotMC.ru",
-      "ratings": 0,
-      "score": 0.0,
-      "plugin": true
-    },
-    {
       "name": "Expansion-bungee",
       "version": "2.3-v1.0",
       "url": "https://spigotmc.ru/resources/expansion-bungee-s-podderzhkoj-folia-canvas.6206/",
@@ -303,16 +324,6 @@
       "source": "SpigotMC.ru",
       "ratings": 1,
       "score": 5.0,
-      "plugin": true
-    },
-    {
-      "name": "hAntiRelog",
-      "version": "v1.3",
-      "url": "https://spigotmc.ru/resources/hantirelog-1-21-26-x-papi-worldguard-viaversion-essentials-i-mnogo-chego-eschjo-podderzhivaetsja.5799/",
-      "stamp": 1791044284,
-      "source": "SpigotMC.ru",
-      "ratings": 0,
-      "score": 0.0,
       "plugin": true
     },
     {
