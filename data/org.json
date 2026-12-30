@@ -1,9 +1,8 @@
 {
-  "downloads": 6473,
+  "downloads": 6356,
   "projects": [
-    "WorldGuardFork",
-    "hAntiFarmKills",
     "hAirdrops",
+    "hAntiFarmKills",
     "hNear",
     "hTops",
     "hClansPvPAddon",
@@ -39,12 +38,12 @@
   ],
   "releases": [
     {
-      "name": "WorldGuardFork",
-      "version": "v2.3.3",
-      "url": "https://www.spigotmc.org/resources/worldguardfork-paper-folia-recommended-for-every-modern-server.139462/",
-      "stamp": 1798482897,
+      "name": "hAirdrops",
+      "version": "v4.1.9",
+      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hairdrops-%E2%AD%90-1-21-folia-papi-nexo-oraxen-itemsadder-mythicmobs-and-more-support.134118/",
+      "stamp": 1798582718,
       "source": "SpigotMC.org",
-      "ratings": 1,
+      "ratings": 17,
       "score": 5.0,
       "plugin": true
     },
@@ -56,16 +55,6 @@
       "source": "SpigotMC.org",
       "ratings": 0,
       "score": 0.0,
-      "plugin": true
-    },
-    {
-      "name": "hAirdrops",
-      "version": "v4.1.1",
-      "url": "https://www.spigotmc.org/resources/%E2%AD%90-hairdrops-%E2%AD%90-1-21-folia-papi-nexo-oraxen-itemsadder-mythicmobs-and-more-support.134118/",
-      "stamp": 1797762780,
-      "source": "SpigotMC.org",
-      "ratings": 17,
-      "score": 5.0,
       "plugin": true
     },
     {

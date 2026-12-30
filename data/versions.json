@@ -1,184 +1,12 @@
 {
-  "https://spigotmc.ru/resources/hantirelog-optimizirovannyj-gibkij-i-kastomiziruemyj-plagin-na-pvp-rezhim.5799/": {
-    "updated": 1798528384,
-    "version": "v1.4",
+  "https://spigotmc.ru/resources/hairdrops-1-21-samyj-krutoj-plagin-na-airdropy-i-ne-tolko-airdropy.5262/": {
+    "updated": 1798582630,
+    "version": "v4.1.9",
     "records": [
       [
-        "v1.4",
-        1798528384
+        "v4.1.9",
+        1798582630
       ],
-      [
-        "v1.3",
-        1791044284
-      ],
-      [
-        "v1.2",
-        1785500415
-      ],
-      [
-        "v1.1",
-        1785430873
-      ],
-      [
-        "v1.0",
-        1784556765
-      ]
-    ]
-  },
-  "https://spigotmc.ru/resources/hpvpffaaddon-dopolnenie-k-plaginu-hpvp-na-ffa-areny.6352/": {
-    "updated": 1798526653,
-    "version": "v1.0",
-    "records": [
-      [
-        "v1.0",
-        1798526653
-      ]
-    ]
-  },
-  "https://spigotmc.ru/resources/hseller-plagin-na-mnogofunkcionalnogo-skupschika.5623/": {
-    "updated": 1798526442,
-    "version": "v2.2",
-    "records": [
-      [
-        "v2.2",
-        1798526442
-      ],
-      [
-        "v1.8",
-        1794654570
-      ],
-      [
-        "v1.7",
-        1784921081
-      ],
-      [
-        "v1.6",
-        1784057863
-      ],
-      [
-        "v1.5",
-        1783782585
-      ],
-      [
-        "v1.4",
-        1783582982
-      ],
-      [
-        "v1.3",
-        1782211556
-      ],
-      [
-        "v1.2",
-        1781626199
-      ],
-      [
-        "v1.1",
-        1781108517
-      ],
-      [
-        "v1.0",
-        1780834931
-      ]
-    ]
-  },
-  "https://spigotmc.ru/resources/hpillars-gibkij-i-kastomiziruemyj-plagin-na-ivent-stolby.6350/": {
-    "updated": 1798484509,
-    "version": "v1.0",
-    "records": [
-      [
-        "v1.0",
-        1798484509
-      ]
-    ]
-  },
-  "https://spigotmc.ru/resources/worldguardfork-paper-folia-rekomenduetsja-na-kazhdyj-sovremennyj-server.6101/": {
-    "updated": 1798482854,
-    "version": "v2.3.3",
-    "records": [
-      [
-        "v2.3.3",
-        1798482854
-      ],
-      [
-        "7.0.17-v2.2",
-        1797718032
-      ],
-      [
-        "7.0.17-v2.1",
-        1794653025
-      ],
-      [
-        "7.0.17-v2.0",
-        1793268437
-      ],
-      [
-        "7.0.17-v1.9",
-        1793009744
-      ],
-      [
-        "7.0.17-v1.8",
-        1792689439
-      ],
-      [
-        "7.0.17-v1.7",
-        1792236447
-      ],
-      [
-        "7.0.17-v1.6",
-        1791458595
-      ],
-      [
-        "7.0.17-v1.5f",
-        1791117494
-      ],
-      [
-        "7.0.17-v1.5",
-        1791115225
-      ],
-      [
-        "7.0.17-v1.4",
-        1790928560
-      ],
-      [
-        "7.0.17-v1.3",
-        1790869690
-      ],
-      [
-        "7.0.17-v1.3",
-        1790867641
-      ],
-      [
-        "7.0.17-v1.2",
-        1790850029
-      ],
-      [
-        "7.0.17-v1.1",
-        1790796629
-      ],
-      [
-        "7.0.17-v1.0",
-        1790786484
-      ]
-    ]
-  },
-  "https://spigotmc.ru/resources/hantifarmkills-zaschita-statistiki-ubijstv-ot-farma-povtornyx-ubijstv.6163/": {
-    "updated": 1798457367,
-    "version": "v1.2",
-    "records": [
-      [
-        "v1.2",
-        1798457367
-      ],
-      [
-        "v1.0",
-        1792339250
-      ]
-    ]
-  },
-  "https://spigotmc.ru/resources/hairdrops-1-21-folia-papi-itemsadder-nexo-mythicmobs-i-mnogo-chego-eschjo-podderzhivaetsja.5262/": {
-    "updated": 1797762805,
-    "version": "v4.1.1",
-    "records": [
       [
         "v4.1.1",
         1797762805
@@ -370,6 +198,182 @@
       [
         "v1.0",
         1774465906
+      ]
+    ]
+  },
+  "https://spigotmc.ru/resources/hantirelog-optimizirovannyj-gibkij-i-kastomiziruemyj-plagin-na-pvp-rezhim.5799/": {
+    "updated": 1798528384,
+    "version": "v1.4",
+    "records": [
+      [
+        "v1.4",
+        1798528384
+      ],
+      [
+        "v1.3",
+        1791044284
+      ],
+      [
+        "v1.2",
+        1785500415
+      ],
+      [
+        "v1.1",
+        1785430873
+      ],
+      [
+        "v1.0",
+        1784556765
+      ]
+    ]
+  },
+  "https://spigotmc.ru/resources/hpvpffaaddon-dopolnenie-k-plaginu-hpvp-na-ffa-areny.6352/": {
+    "updated": 1798526653,
+    "version": "v1.0",
+    "records": [
+      [
+        "v1.0",
+        1798526653
+      ]
+    ]
+  },
+  "https://spigotmc.ru/resources/hseller-plagin-na-mnogofunkcionalnogo-skupschika.5623/": {
+    "updated": 1798526442,
+    "version": "v2.2",
+    "records": [
+      [
+        "v2.2",
+        1798526442
+      ],
+      [
+        "v1.8",
+        1794654570
+      ],
+      [
+        "v1.7",
+        1784921081
+      ],
+      [
+        "v1.6",
+        1784057863
+      ],
+      [
+        "v1.5",
+        1783782585
+      ],
+      [
+        "v1.4",
+        1783582982
+      ],
+      [
+        "v1.3",
+        1782211556
+      ],
+      [
+        "v1.2",
+        1781626199
+      ],
+      [
+        "v1.1",
+        1781108517
+      ],
+      [
+        "v1.0",
+        1780834931
+      ]
+    ]
+  },
+  "https://spigotmc.ru/resources/hpillars-gibkij-i-kastomiziruemyj-plagin-na-ivent-stolby.6350/": {
+    "updated": 1798484509,
+    "version": "v1.0",
+    "records": [
+      [
+        "v1.0",
+        1798484509
+      ]
+    ]
+  },
+  "https://spigotmc.ru/resources/worldguardfork-paper-folia-rekomenduetsja-na-kazhdyj-sovremennyj-server.6101/": {
+    "updated": 1798482854,
+    "version": "v2.3.3",
+    "records": [
+      [
+        "v2.3.3",
+        1798482854
+      ],
+      [
+        "7.0.17-v2.2",
+        1797718032
+      ],
+      [
+        "7.0.17-v2.1",
+        1794653025
+      ],
+      [
+        "7.0.17-v2.0",
+        1793268437
+      ],
+      [
+        "7.0.17-v1.9",
+        1793009744
+      ],
+      [
+        "7.0.17-v1.8",
+        1792689439
+      ],
+      [
+        "7.0.17-v1.7",
+        1792236447
+      ],
+      [
+        "7.0.17-v1.6",
+        1791458595
+      ],
+      [
+        "7.0.17-v1.5f",
+        1791117494
+      ],
+      [
+        "7.0.17-v1.5",
+        1791115225
+      ],
+      [
+        "7.0.17-v1.4",
+        1790928560
+      ],
+      [
+        "7.0.17-v1.3",
+        1790869690
+      ],
+      [
+        "7.0.17-v1.3",
+        1790867641
+      ],
+      [
+        "7.0.17-v1.2",
+        1790850029
+      ],
+      [
+        "7.0.17-v1.1",
+        1790796629
+      ],
+      [
+        "7.0.17-v1.0",
+        1790786484
+      ]
+    ]
+  },
+  "https://spigotmc.ru/resources/hantifarmkills-zaschita-statistiki-ubijstv-ot-farma-povtornyx-ubijstv.6163/": {
+    "updated": 1798457367,
+    "version": "v1.2",
+    "records": [
+      [
+        "v1.2",
+        1798457367
+      ],
+      [
+        "v1.0",
+        1792339250
       ]
     ]
   },
@@ -773,7 +777,7 @@
       ]
     ]
   },
-  "https://spigotmc.ru/resources/hpvp-1-16-x-26-x-papi-wg-we-essentialsx-antirelog-hclans-i-mnogo-chego-eschjo-podderzhivaetsja.5633/": {
+  "https://spigotmc.ru/resources/hpvp-1-21-papi-wg-we-essentialsx-antirelog-hclans-i-mnogo-chego-eschjo-podderzhivaetsja.5633/": {
     "updated": 1792344245,
     "version": "v1.3",
     "records": [
@@ -1869,58 +1873,14 @@
       ]
     ]
   },
-  "https://www.spigotmc.org/resources/worldguardfork-paper-folia-recommended-for-every-modern-server.139462/": {
-    "updated": 1798482897,
-    "version": "v2.3.3",
-    "records": [
-      [
-        "v2.3.3",
-        1798482897
-      ],
-      [
-        "7.0.17-v2.2",
-        1797718080
-      ],
-      [
-        "7.0.17-v2.1",
-        1794653460
-      ],
-      [
-        "7.0.17-v2.0",
-        1793268540
-      ],
-      [
-        "7.0.17-v1.9",
-        1793009760
-      ],
-      [
-        "7.0.17-v1.8",
-        1792693080
-      ],
-      [
-        "7.0.17-v1.7",
-        1792240080
-      ],
-      [
-        "7.0.17-v1.6",
-        1798482897
-      ]
-    ]
-  },
-  "https://www.spigotmc.org/resources/hantifarmkills-protects-kill-stats-from-farming-repeat-kills.142106/": {
-    "updated": 1798458123,
-    "version": "v1.2",
-    "records": [
-      [
-        "v1.2",
-        1798458123
-      ]
-    ]
-  },
   "https://www.spigotmc.org/resources/%E2%AD%90-hairdrops-%E2%AD%90-1-21-folia-papi-nexo-oraxen-itemsadder-mythicmobs-and-more-support.134118/": {
-    "updated": 1797762780,
-    "version": "v4.1.1",
+    "updated": 1798582718,
+    "version": "v4.1.9",
     "records": [
+      [
+        "v4.1.9",
+        1798582718
+      ],
       [
         "v4.1.1",
         1797762780
@@ -2095,7 +2055,17 @@
       ],
       [
         "v1.7",
-        1775645760
+        1798582718
+      ]
+    ]
+  },
+  "https://www.spigotmc.org/resources/hantifarmkills-protects-kill-stats-from-farming-repeat-kills.142106/": {
+    "updated": 1798458123,
+    "version": "v1.2",
+    "records": [
+      [
+        "v1.2",
+        1798458123
       ]
     ]
   },

@@ -1,13 +1,13 @@
 {
-  "downloads": 3872,
+  "downloads": 3874,
   "projects": [
+    "hAirdrops",
     "hAntiRelog",
     "hPvPFFAAddon",
     "hSeller",
     "hPillars",
     "WorldGuardFork",
     "hAntiFarmKills",
-    "hAirdrops",
     "hNear",
     "hTops",
     "hClansPvPAddon",
@@ -67,6 +67,16 @@
   ],
   "releases": [
     {
+      "name": "hAirdrops",
+      "version": "v4.1.9",
+      "url": "https://spigotmc.ru/resources/hairdrops-1-21-samyj-krutoj-plagin-na-airdropy-i-ne-tolko-airdropy.5262/",
+      "stamp": 1798582630,
+      "source": "SpigotMC.ru",
+      "ratings": 13,
+      "score": 5.0,
+      "plugin": true
+    },
+    {
       "name": "hAntiRelog",
       "version": "v1.4",
       "url": "https://spigotmc.ru/resources/hantirelog-optimizirovannyj-gibkij-i-kastomiziruemyj-plagin-na-pvp-rezhim.5799/",
@@ -124,16 +134,6 @@
       "source": "SpigotMC.ru",
       "ratings": 0,
       "score": 0.0,
-      "plugin": true
-    },
-    {
-      "name": "hAirdrops",
-      "version": "v4.1.1",
-      "url": "https://spigotmc.ru/resources/hairdrops-1-21-folia-papi-itemsadder-nexo-mythicmobs-i-mnogo-chego-eschjo-podderzhivaetsja.5262/",
-      "stamp": 1797762805,
-      "source": "SpigotMC.ru",
-      "ratings": 13,
-      "score": 5.0,
       "plugin": true
     },
     {
@@ -259,7 +259,7 @@
     {
       "name": "hPvP",
       "version": "v1.3",
-      "url": "https://spigotmc.ru/resources/hpvp-1-16-x-26-x-papi-wg-we-essentialsx-antirelog-hclans-i-mnogo-chego-eschjo-podderzhivaetsja.5633/",
+      "url": "https://spigotmc.ru/resources/hpvp-1-21-papi-wg-we-essentialsx-antirelog-hclans-i-mnogo-chego-eschjo-podderzhivaetsja.5633/",
       "stamp": 1792344245,
       "source": "SpigotMC.ru",
       "ratings": 0,
