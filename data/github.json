@@ -1,5 +1,5 @@
 {
-  "downloads": 995,
+  "downloads": 1038,
   "projects": [
     "Expansion-bungee",
     "ToolRiseVPN Client",
@@ -14,6 +14,13 @@
       "version": "2.3-v1.0",
       "url": "https://github.com/hPlugin/Expansion-bungee-folia/releases/tag/2.3-v1.0",
       "stamp": 1793264219,
+      "source": "GitHub"
+    },
+    {
+      "name": "ToolRiseVPN Client",
+      "version": "v1.3.0-beta.6",
+      "url": "https://github.com/hPlugin/ToolRiseVPN-Client/releases/tag/v1.3.0-beta.6",
+      "stamp": 1798656010,
       "source": "GitHub"
     },
     {

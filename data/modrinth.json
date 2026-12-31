@@ -1,5 +1,5 @@
 {
-  "downloads": 4764,
+  "downloads": 4774,
   "releases": [
     {
       "name": "hCaptureEvent",
@@ -249,13 +249,13 @@
   ],
   "projects": [
     "hClans",
+    "hEnderChest",
+    "voicechat-addon",
     "hLuckyBlock",
     "hPotionStack",
-    "hCaptureEvent",
     "hEndermanFix",
-    "voicechat-addon",
     "hAntiLagMachines",
-    "hEnderChest"
+    "hCaptureEvent"
   ],
   "follows": 7
 }
